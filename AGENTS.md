@@ -16,6 +16,7 @@ Codex は `AGENTS.md`、Claude Code は `CLAUDE.md`（このファイルを参�
 | `tokyo-skytree/` | 東京スカイツリー関連ページ（`data/`, `docs/`, `tools/` あり） |
 | `mont-saint-michel/` | モン・サン・ミシェル ゲーム |
 | `green-horizon-app/` | ゴルフゲームの公開版（Webアプリ・コース販売）。Cloudflare Pages + D1 + Stripe。`build.py` で `odawarajo-cc/fpv-sim.html` から生成 |
+| `belle-app/` | 美容の購入相談・美容費管理アプリ「Belle.」（PWA・ES Modules・ビルドなし）。`npm test` / `npm run e2e`。計画は `docs/PLAN.md` |
 
 ## 作業ルール
 - 各成果物は **単一の `index.html`（または独立した `.html`）で完結** させる。ビルド工程はなし。
