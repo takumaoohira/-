@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram 自動運用・収益化プラン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1E9; --card: #FFFDF9; --ink: #1F2A2E; --sub: #5B6668; --line: #E4DACB;
+    --accent: #D9643A; --accent-soft: #F8E3D8; --ok: #2F7D5B; --ok-soft: #DDF0E6; --warn: #B5402A;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans JP", sans-serif; line-height: 1.7; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px 80px; }
+  header { padding: 56px 0 28px; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .12em; font-size: 13px; }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.3; margin: 8px 0 14px; font-weight: 900; }
+  .lead { color: var(--sub); max-width: 720px; }
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(246,241,233,.94); backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--line); overflow-x: auto; white-space: nowrap; }
+  nav a { display: inline-block; padding: 12px 14px; color: var(--sub); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav a:hover { color: var(--accent); }
+  section { padding-top: 48px; }
+  h2 { font-size: 24px; margin: 0 0 6px; font-weight: 900; }
+  h2 small { display: block; color: var(--accent); font-size: 12px; letter-spacing: .12em; }
+  .desc { color: var(--sub); margin: 0 0 18px; font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 26px; font-weight: 900; }
+  .kpi span { color: var(--sub); font-size: 13px; }
+  /* 仕組み */
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -10px; left: 12px; background: var(--accent);
+                  color: #fff; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .step h3 { margin: 6px 0 4px; font-size: 15px; }
+  .step p { margin: 0; font-size: 13px; color: var(--sub); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; margin-top: 8px; }
+  .auto { background: var(--ok-soft); color: var(--ok); }
+  .hand { background: var(--accent-soft); color: var(--accent); }
+  code { background: #EFE7DA; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  /* 表 */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--sub); font-weight: 700; }
+  .tbl { overflow-x: auto; }
+  /* 診断 */
+  .weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 20px; margin-bottom: 14px; }
+  .weights label { font-size: 13px; color: var(--sub); display: flex; justify-content: space-between; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .rank td:first-child { font-weight: 900; color: var(--accent); width: 32px; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 80px; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .pick { background: var(--accent-soft); }
+  /* ロードマップ */
+  .phase { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px dashed var(--line); }
+  .phase:last-child { border: 0; }
+  .phase .when { font-weight: 900; color: var(--accent); }
+  .phase .when small { display: block; color: var(--sub); font-weight: 500; font-size: 12px; }
+  .phase h3 { margin: 0 0 6px; font-size: 17px; }
+  .phase ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .phase li { padding: 3px 0; font-size: 14px; }
+  .phase li label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  .phase input[type=checkbox] { margin-top: 5px; accent-color: var(--ok); }
+  .phase li.done span { color: var(--sub); text-decoration: line-through; }
+  .goal { font-size: 13px; background: var(--ok-soft); color: var(--ok); border-radius: 8px; padding: 6px 10px; display: inline-block; margin-top: 8px; }
+  .progress { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; margin: 10px 0 4px; }
+  .progress i { display: block; height: 100%; background: var(--ok); transition: width .3s; }
+  /* シミュレーター */
+  .sim { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .field { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 14px; }
+  .field input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+  .result b { font-size: 34px; font-weight: 900; color: var(--accent); }
+  .result table td:last-child { text-align: right; font-weight: 700; }
+  .note { font-size: 12px; color: var(--sub); margin-top: 10px; }
+  /* NG */
+  .ng li { margin-bottom: 8px; }
+  .ng b { color: var(--warn); }
+  /* キュー */
+  .queue-item { border-top: 1px solid var(--line); padding: 12px 0; font-size: 14px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--line); margin-right: 6px; }
+  .pill.ready { background: var(--ok-soft); color: var(--ok); } .pill.draft { background: var(--accent-soft); color: var(--accent); }
+  .pill.failed { background: #F6D5CF; color: var(--warn); }
+  button, .btn { font: inherit; font-size: 14px; font-weight: 700; border: 0; border-radius: 9px; padding: 9px 16px; cursor: pointer;
+                 background: var(--ink); color: #fff; }
+  footer { color: var(--sub); font-size: 12px; margin-top: 60px; }
+  @media (max-width: 600px) { .phase { grid-template-columns: 1fr; gap: 4px; } }
+  @media print { nav, #queue { display: none; } section { break-inside: avoid; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap" style="padding-bottom:0">
+  <a href="#system">仕組み</a><a href="#genre">ジャンル診断</a><a href="#roadmap">ロードマップ</a>
+  <a href="#money">収益シミュレーター</a><a href="#routine">週間ルーティン</a><a href="#formats">投稿の型</a>
+  <a href="#rules">守ること</a><a href="#setup">初期設定</a><a href="#queue">キュー確認</a>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">INSTAGRAM AUTOMATION PLAN</div>
+  <h1>投稿づくりと投稿作業は自動化し、<br>人は確認と交流に集中する。</h1>
+  <p class="lead">個人の副業アカウントを、0 から月 5 万円の収益まで育てる計画と仕組みです。AI が投稿案と画像を作り、決まった時刻に公式 API で投稿し、成果を分析して次の投稿案に活かします。あなたの作業は 1 日 15 分の確認とコメント返信だけです。</p>
+  <div class="kpis">
+    <div class="kpi"><span>運用期間の目安</span><b>6〜9ヶ月</b></div>
+    <div class="kpi"><span>フォロワー目標</span><b>1万人</b></div>
+    <div class="kpi"><span>月の収益目標</span><b>5万円〜</b></div>
+    <div class="kpi"><span>人の作業</span><b>15分/日</b></div>
+    <div class="kpi"><span>固定費の目安</span><b>月 数百円〜</b></div>
+  </div>
+  <p class="note">数値はジャンル・投稿の質で大きく変わる目安です。固定費は主に Claude API 代（週 1 回の生成）で、GitHub Actions は無料枠内で動く想定です。</p>
+</header>
+
+<!-- 仕組み -->
+<section id="system">
+  <h2><small>SYSTEM</small>自動運用の仕組み</h2>
+  <p class="desc">GitHub Actions が決まった時刻にスクリプトを動かします。人の確認を 1 回挟むので、誤った情報やずれた投稿は出ません（慣れたら確認を省略する設定もあります）。</p>
+  <div class="flow">
+    <div class="step"><h3>投稿案の生成</h3><p>毎週土曜の夜、Claude が翌週 7 本分の原稿・キャプション・ハッシュタグを作成。過去の成果を読んで型を改善</p><span class="tag auto">自動</span><p style="margin-top:6px"><code>generate.py</code></p></div>
+    <div class="step"><h3>画像化</h3><p>カルーセル原稿を統一デザインの画像（1080×1350）に変換</p><span class="tag auto">自動</span><p style="margin-top:6px"><code>render.py</code></p></div>
+    <div class="step"><h3>確認・承認</h3><p>日曜に 10 分で中身をチェックして承認。リールだけは撮影素材を用意</p><span class="tag hand">人</span><p style="margin-top:6px"><code>approve.py</code></p></div>
+    <div class="step"><h3>自動投稿</h3><p>毎時チェックし、予定時刻を過ぎた承認済みの投稿を公式 API で公開</p><span class="tag auto">自動</span><p style="margin-top:6px"><code>publish.py</code></p></div>
+    <div class="step"><h3>成果の分析</h3><p>毎晩リーチ・保存・シェア・フォロワー数を取得。柱別の成績を集計</p><span class="tag auto">自動</span><p style="margin-top:6px"><code>insights.py</code></p></div>
+    <div class="step"><h3>交流</h3><p>コメント・DM への返信、同ジャンルの投稿へのコメント。ここは人がやる</p><span class="tag hand">人</span></div>
+  </div>
+</section>
+
+<!-- ジャンル診断 -->
+<section id="genre">
+  <h2><small>STEP 0</small>ジャンル診断</h2>
+  <p class="desc">収益化の成否はジャンル選びで半分決まります。重視する項目を動かすと順位が変わります。点数は 5 点満点の初期値なので、自分の感覚で調整してください。</p>
+  <div class="card">
+    <div class="weights" id="weights"></div>
+    <div class="tbl"><table class="rank" id="rankTable"></table></div>
+    <p class="note" id="genreNote"></p>
+  </div>
+</section>
+
+<!-- ロードマップ -->
+<section id="roadmap">
+  <h2><small>ROADMAP</small>収益化までのロードマップ</h2>
+  <p class="desc">チェックはこのブラウザに保存されます。各段階の目標に届かなくても、投稿を止めずに「型」を直すのが最優先です。</p>
+  <div class="card">
+    <div class="progress"><i id="progBar" style="width:0"></i></div>
+    <div class="note" id="progText" style="margin-top:0"></div>
+    <div id="phases"></div>
+  </div>
+</section>
+
+<!-- 収益シミュレーター -->
+<section id="money">
+  <h2><small>SIMULATOR</small>収益シミュレーター</h2>
+  <p class="desc">フォロワー数と導線の数字から、月の収益を見積もります。初期値はあくまで仮置きなので、実績が出たら置き換えてください。</p>
+  <div class="sim">
+    <div class="card" id="simInputs"></div>
+    <div class="card result">
+      <div style="color:var(--sub);font-size:13px">月の収益見込み</div>
+      <b id="simTotal">-</b>
+      <table id="simTable" style="margin-top:10px"></table>
+      <p class="note">PR 単価は「フォロワー数 × 1〜3 円」が相場とよく言われる目安です。案件・ジャンル・エンゲージメントで大きく変わります。アフィリエイトの報酬率はサービス・商品ごとに異なります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 週間ルーティン -->
+<section id="routine">
+  <h2><small>ROUTINE</small>1 週間の動き</h2>
+  <div class="card tbl">
+    <table>
+      <tr><th>いつ</th><th>やること</th><th>担当</th><th>時間</th></tr>
+      <tr><td>土 22:23</td><td>翌週 7 本の投稿案を生成 → 画像化 → リポジトリに保存</td><td><span class="tag auto">自動</span></td><td>-</td></tr>
+      <tr><td>日</td><td>投稿案を確認して承認。直したい所は <code>data/queue.json</code> を編集。リール素材を撮る</td><td><span class="tag hand">人</span></td><td>30〜60分</td></tr>
+      <tr><td>毎日 7:30／12:15／21:00 のどれか</td><td>承認済みの投稿を公開（1 日 1 本）</td><td><span class="tag auto">自動</span></td><td>-</td></tr>
+      <tr><td>投稿後 1 時間</td><td>コメント返信。同ジャンルの 5〜10 投稿に中身のあるコメント</td><td><span class="tag hand">人</span></td><td>10〜15分</td></tr>
+      <tr><td>毎日 0:41</td><td>成果を取得して保存</td><td><span class="tag auto">自動</span></td><td>-</td></tr>
+      <tr><td>月 1 回</td><td>柱別の成績を見て、比率（config の pillars）を調整。アクセストークンの更新</td><td><span class="tag hand">人</span></td><td>30分</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 投稿の型 -->
+<section id="formats">
+  <h2><small>FORMATS</small>伸びやすい投稿の型</h2>
+  <p class="desc">フォロワーを増やすのは「保存」と「シェア」です。AI にはこの型で作るよう指示しています。</p>
+  <div class="grid g3">
+    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">保存型カルーセル（60%）</h3><p class="desc" style="margin:0">「◯◯する前に見て」「失敗しない 5 つの順番」など。1 枚目は 20 字以内の一言、最後の 1 枚で保存とフォローを促す。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">発見型リール（30%）</h3><p class="desc" style="margin:0">新しい人に届く入口。冒頭 1 秒で結論、7〜15 秒。台本は AI、撮影はスマホで十分。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">共感・本音の 1 枚（10%）</h3><p class="desc" style="margin:0">あるあるネタや体験談。コメントが付きやすく、アカウントの「人」が伝わる。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">収益導線（15% まで）</h3><p class="desc" style="margin:0">「実際に使って良かった◯選」など。売り込み感を出さず、必ず【PR】表記。多すぎるとフォロー解除が増える。</p></div>
+  </div>
+</section>
+
+<!-- ルール -->
+<section id="rules">
+  <h2><small>RULES</small>必ず守ること</h2>
+  <div class="card">
+    <ul class="ng">
+      <li><b>自動フォロー・自動いいね・自動コメントはしない。</b>規約違反で、アカウント停止の原因になります。この仕組みは公式 API での投稿と分析だけを行います。</li>
+      <li><b>PR とアフィリエイトは必ず明示する。</b>2023 年 10 月からステルスマーケティングは景品表示法の規制対象です。<code>is_pr</code> の投稿には冒頭に【PR】が自動で付きます。</li>
+      <li><b>勤務先の副業規定を確認する。</b>就業規則で副業の届出が必要か確認してください。勤務先の内部情報や未公開情報は投稿しないこと。勤務先と関係するジャンルを選ぶ場合は特に注意が必要です。</li>
+      <li><b>事実は自分で確かめてから承認する。</b>AI の原稿は料金・営業時間などを間違えることがあります。承認前の確認がこの仕組みの安全装置です。</li>
+      <li><b>他人の写真・動画は使わない。</b>素材は自分で撮るか、AI が作る文字デザインを使います。</li>
+      <li><b>フォロワーやいいねを買わない。</b>数字だけ増えても届く人が減り、PR 案件の審査でも不利になります。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 初期設定 -->
+<section id="setup">
+  <h2><small>SETUP</small>初期設定チェックリスト</h2>
+  <p class="desc">詳しい手順は <code>instagram-auto/README.md</code> にあります。</p>
+  <div class="card"><div id="setupList" class="phase" style="display:block;border:0;padding:0"></div></div>
+</section>
+
+<!-- キュー確認 -->
+<section id="queue">
+  <h2><small>QUEUE</small>投稿キューと成果の確認</h2>
+  <p class="desc"><code>data/queue.json</code> や <code>data/insights.json</code> を選ぶと中身を表示します。ファイルはこのブラウザの中だけで読み、どこにも送りません。</p>
+  <div class="card">
+    <label class="btn">ファイルを選ぶ<input type="file" accept=".json" multiple id="fileIn" hidden></label>
+    <div id="queueView" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<footer>Instagram 自動運用・収益化プラン ／ 仕組み：instagram-auto/system</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("igplan:" + k)) ?? d; } catch { return d; } },
+                set: (k, v) => localStorage.setItem("igplan:" + k, JSON.stringify(v)) };
+
+/* ---------- ジャンル診断 ---------- */
+const criteria = [
+  { key: "edge", label: "自分の知識・経験が活きる" },
+  { key: "money", label: "収益化のしやすさ" },
+  { key: "content", label: "ネタの尽きにくさ" },
+  { key: "comp", label: "競合の少なさ" },
+  { key: "auto", label: "自動化との相性（文字中心で作れる）" },
+];
+const genres = [
+  { name: "サウナ・温浴の楽しみ方", s: { edge: 5, money: 4, content: 4, comp: 3, auto: 4 },
+    m: "グッズのアフィリエイト、施設・体験予約、施設や企業の PR", warn: "勤務先と近いジャンル。副業規定と内部情報の扱いに特に注意" },
+  { name: "ゴルフ上達・コース攻略", s: { edge: 4, money: 5, content: 4, comp: 2, auto: 4 },
+    m: "ギア・ウェア、ゴルフ場予約、レッスン・練習器具の PR", warn: "" },
+  { name: "仕事効率化・AI 活用術", s: { edge: 4, money: 4, content: 5, comp: 2, auto: 5 },
+    m: "ツール・ガジェットのアフィリエイト、テンプレートなど自分の商品", warn: "" },
+  { name: "神田・都内のひとりごはん", s: { edge: 3, money: 3, content: 4, comp: 2, auto: 2 },
+    m: "飲食店の PR、グルメ予約サイト", warn: "写真撮影が必須で自動化しにくい" },
+  { name: "東京おでかけ・観光スポット", s: { edge: 3, money: 4, content: 4, comp: 2, auto: 3 },
+    m: "ホテル・体験予約、旅行サイトのアフィリエイト", warn: "" },
+  { name: "節約・ポイ活", s: { edge: 2, money: 5, content: 4, comp: 1, auto: 5 },
+    m: "クレジットカード・ポイントサービスなど高単価のアフィリエイト", warn: "競合が非常に多い。金融系は表現の規制にも注意" },
+];
+const W = store.get("weights", { edge: 3, money: 3, content: 2, comp: 2, auto: 2 });
+function renderWeights() {
+  $("#weights").innerHTML = criteria.map(c => `
+    <div><label>${c.label}<span id="wv-${c.key}">${W[c.key]}</span></label>
+    <input type="range" min="0" max="5" value="${W[c.key]}" data-k="${c.key}"></div>`).join("");
+  $("#weights").querySelectorAll("input").forEach(i => i.oninput = () => {
+    W[i.dataset.k] = +i.value; $("#wv-" + i.dataset.k).textContent = i.value; store.set("weights", W); renderRank(); });
+}
+function renderRank() {
+  const total = criteria.reduce((a, c) => a + W[c.key] * 5, 0) || 1;
+  const rows = genres.map(g => ({ ...g, score: criteria.reduce((a, c) => a + W[c.key] * g.s[c.key], 0) / total * 100 }))
+                     .sort((a, b) => b.score - a.score);
+  $("#rankTable").innerHTML = `<tr><th></th><th>ジャンル</th><th>適合度</th><th>主な収益源</th><th>注意点</th></tr>` +
+    rows.map((g, i) => `<tr class="${i === 0 ? "pick" : ""}"><td>${i + 1}</td><td><b>${g.name}</b></td>
+      <td><div class="bar"><i style="width:${g.score.toFixed(0)}%"></i></div><small>${g.score.toFixed(0)} 点</small></td>
+      <td>${g.m}</td><td>${g.warn || "-"}</td></tr>`).join("");
+  $("#genreNote").textContent = `いまの重み付けでは「${rows[0].name}」が 1 位です。決めたら data/config.json の account（genre・target・promise）と pillars を書き換えてください。迷ったら、30 本分のネタを書き出せるかで判断すると失敗しにくくなります。`;
+}
+
+/* ---------- ロードマップ ---------- */
+const phases = [
+  { when: "第 0 段階", span: "1〜2 週目", title: "設計と準備",
+    goal: "投稿の在庫 14 本・自動投稿が動く状態",
+    tasks: ["ジャンルと「誰の何を解決するか」を 1 行で決める", "プロアカウント（クリエイター）に切り替える",
+            "プロフィールを作る（名前に検索キーワード、紹介文に約束・実績・リンク）", "競合アカウントを 10 個保存し、伸びている投稿の型を書き出す",
+            "README の初期設定を済ませ、試しに 1 本自動投稿する", "最初の 14 本を作って承認しておく"] },
+  { when: "第 1 段階", span: "1〜2ヶ月目", title: "型を見つける",
+    goal: "フォロワー 1,000 人・保存率 3% 以上の型が 2 つ",
+    tasks: ["毎日 1 本（カルーセル中心＋リール週 2〜3 本）を止めずに投稿", "投稿後 1 時間はコメント返信と同ジャンルへのコメント",
+            "週 1 回 insights.py の結果を見て、保存率の高い柱を増やす", "ストーリーズで日常と投稿の告知（手動・1 日 1〜3 枚）"] },
+  { when: "第 2 段階", span: "3〜4ヶ月目", title: "収益化を始める",
+    goal: "フォロワー 3,000〜5,000 人・月 5,000〜1 万円",
+    tasks: ["リンクまとめページを作り、プロフィールに設置", "楽天 ROOM・Amazon アソシエイト・ASP（A8.net、もしもアフィリエイト等）に登録",
+            "「実際に使って良かった◯選」を週 1 本（【PR】表記付き）", "保存数上位の投稿をリールに作り直して再投稿"] },
+  { when: "第 3 段階", span: "5〜6ヶ月目", title: "PR 案件を受ける",
+    goal: "フォロワー 1 万人・月 3〜5 万円",
+    tasks: ["媒体資料（フォロワー属性・平均リーチ・保存率・実績）を 1 枚で作る", "インフルエンサーと企業をつなぐマッチングサービスに登録",
+            "ジャンルに合う企業・店舗に直接提案（DM／問い合わせフォーム）", "案件は月 2〜3 本まで。合わない商品は断る"] },
+  { when: "第 4 段階", span: "7ヶ月目〜", title: "自分の商品で伸ばす",
+    goal: "月 5 万円以上・収益源を 3 つに分散",
+    tasks: ["よくある質問をまとめた有料ガイド（note・PDF など）を作る", "LINE 公式アカウントやメルマガで、フォロワーと直接つながる場所を作る",
+            "Instagram のサブスクリプション等の機能を確認（利用条件は公式で要確認）", "2 つ目の SNS（Threads・TikTok）に同じ素材を展開"] },
+];
+const done = store.get("done", {});
+function renderPhases() {
+  let total = 0, cnt = 0;
+  $("#phases").innerHTML = phases.map((p, pi) => `
+    <div class="phase"><div class="when">${p.when}<small>${p.span}</small></div>
+    <div><h3>${p.title}</h3><ul>${p.tasks.map((t, ti) => { const k = pi + "-" + ti; total++; if (done[k]) cnt++;
+      return `<li class="${done[k] ? "done" : ""}"><label><input type="checkbox" data-k="${k}" ${done[k] ? "checked" : ""}><span>${t}</span></label></li>`; }).join("")}</ul>
+    <div class="goal">目標：${p.goal}</div></div></div>`).join("");
+  $("#progBar").style.width = (cnt / total * 100) + "%";
+  $("#progText").textContent = `${cnt} / ${total} 完了`;
+  $("#phases").querySelectorAll("input").forEach(i => i.onchange = () => { done[i.dataset.k] = i.checked; store.set("done", done); renderPhases(); });
+}
+
+/* ---------- 初期設定 ---------- */
+const setup = ["Instagram をプロアカウント（クリエイター）に切り替える", "Meta for Developers でアプリを作り、Instagram API（Instagram ログイン）を追加",
+  "長期アクセストークンと Instagram ユーザー ID を取得", "Claude API キーを取得（Claude Console）",
+  "GitHub の Secrets に ANTHROPIC_API_KEY・IG_USER_ID・IG_ACCESS_TOKEN を登録", "media フォルダを公開する場所を用意し、config の media_base_url に設定",
+  "data/config.json を作成（ジャンル・柱・ブランド色）", "GitHub の Variables に IG_AUTOMATION=true を設定", "手動実行で generate → 承認 → publish を 1 回試す"];
+const sdone = store.get("setup", {});
+function renderSetup() {
+  $("#setupList").innerHTML = `<ul>${setup.map((t, i) => `<li class="${sdone[i] ? "done" : ""}"><label><input type="checkbox" data-i="${i}" ${sdone[i] ? "checked" : ""}><span>${t}</span></label></li>`).join("")}</ul>`;
+  $("#setupList").querySelectorAll("input").forEach(x => x.onchange = () => { sdone[x.dataset.i] = x.checked; store.set("setup", sdone); renderSetup(); });
+}
+
+/* ---------- シミュレーター ---------- */
+const simFields = [
+  { k: "followers", l: "フォロワー数（人）", v: 10000 },
+  { k: "reach", l: "1 投稿の平均リーチ率（%）", v: 30 },
+  { k: "prPosts", l: "月の収益導線投稿（本）", v: 5 },
+  { k: "click", l: "リンククリック率（リーチ比 %）", v: 1.5 },
+  { k: "cvr", l: "購入・申込率（%）", v: 3 },
+  { k: "reward", l: "1 件あたり平均報酬（円）", v: 600 },
+  { k: "prCount", l: "月の PR 案件（本）", v: 2 },
+  { k: "prYen", l: "PR 単価（フォロワー 1 人あたり 円）", v: 1.5 },
+  { k: "ownSales", l: "自分の商品の月販売数（個）", v: 5 },
+  { k: "ownPrice", l: "自分の商品の価格（円）", v: 1500 },
+];
+const S = store.get("sim", Object.fromEntries(simFields.map(f => [f.k, f.v])));
+const yen = n => Math.round(n).toLocaleString("ja-JP") + " 円";
+function renderSim() {
+  const r = S.followers * S.reach / 100;
+  const aff = r * S.prPosts * S.click / 100 * S.cvr / 100 * S.reward;
+  const pr = S.followers * S.prYen * S.prCount;
+  const own = S.ownSales * S.ownPrice * 0.9;
+  $("#simTotal").textContent = yen(aff + pr + own);
+  $("#simTable").innerHTML = `<tr><td>アフィリエイト</td><td>${yen(aff)}</td></tr><tr><td>PR 案件</td><td>${yen(pr)}</td></tr>
+    <tr><td>自分の商品（手数料 10% 控除）</td><td>${yen(own)}</td></tr><tr><td>1 投稿あたりのリーチ</td><td>${Math.round(r).toLocaleString()} 人</td></tr>`;
+}
+$("#simInputs").innerHTML = simFields.map(f => `<div class="field"><label for="f-${f.k}">${f.l}</label>
+  <input id="f-${f.k}" type="number" step="any" min="0" value="${S[f.k]}"></div>`).join("") +
+  `<button id="simReset" style="margin-top:6px">初期値に戻す</button>`;
+simFields.forEach(f => $("#f-" + f.k).oninput = e => { S[f.k] = +e.target.value || 0; store.set("sim", S); renderSim(); });
+$("#simReset").onclick = () => { simFields.forEach(f => { S[f.k] = f.v; $("#f-" + f.k).value = f.v; }); store.set("sim", S); renderSim(); };
+
+/* ---------- キュー確認 ---------- */
+$("#fileIn").onchange = async e => {
+  let out = "";
+  for (const f of e.target.files) {
+    let j; try { j = JSON.parse(await f.text()); } catch { out += `<p>${esc(f.name)} を読めませんでした</p>`; continue; }
+    if (Array.isArray(j)) {
+      const c = s => j.filter(p => p.status === s).length;
+      out += `<h3 style="font-size:16px">投稿キュー：下書き ${c("draft")}／承認済み ${c("ready")}／公開済み ${c("published")}／失敗 ${c("failed")}</h3>` +
+        j.slice().reverse().slice(0, 60).map(p => `<div class="queue-item"><span class="pill ${esc(p.status)}">${esc(p.status)}</span>
+          <b>${esc(p.hook)}</b><br><small>${esc((p.scheduled_at || "").slice(0, 16).replace("T", " "))} ・ ${esc(p.type)} ・ ${esc(p.pillar)}${p.is_pr ? " ・ 【PR】" : ""}${p.error ? " ・ エラー：" + esc(p.error) : ""}</small>
+          <details><summary style="cursor:pointer;color:var(--sub);font-size:13px">原稿とキャプション</summary>
+          <ol>${(p.slides || []).map(s => `<li><b>${esc(s.title)}</b>：${esc(s.body)}</li>`).join("")}</ol>
+          <p style="white-space:pre-wrap">${esc(p.caption)}</p><p style="color:var(--sub)">${(p.hashtags || []).map(t => "#" + esc(t)).join(" ")}</p></details></div>`).join("");
+    } else if (j.posts) {
+      const a = j.account || {};
+      out += `<h3 style="font-size:16px">成果：@${esc(a.username)} フォロワー ${esc(a.followers_count)}（${esc((j.updated_at || "").slice(0, 10))} 時点）</h3>
+        <div class="tbl"><table><tr><th>投稿</th><th>形式</th><th>リーチ</th><th>保存</th><th>シェア</th><th>保存率</th></tr>` +
+        j.posts.slice().sort((x, y) => (y.saved || 0) - (x.saved || 0)).map(p => `<tr><td>${esc(p.hook)}</td><td>${esc(p.type)}</td>
+          <td>${esc(p.reach ?? "-")}</td><td>${esc(p.saved ?? "-")}</td><td>${esc(p.shares ?? "-")}</td><td>${p.save_rate != null ? esc(p.save_rate) + "%" : "-"}</td></tr>`).join("") + "</table></div>";
+    }
+  }
+  $("#queueView").innerHTML = out;
+};
+
+renderWeights(); renderRank(); renderPhases(); renderSetup(); renderSim();
+</script>
+</body>
+</html>

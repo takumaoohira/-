@@ -1,0 +1,47 @@
+{
+  "_説明": "data/config.json にコピーして編集。ジャンル未決定なら index.html の『ジャンル診断』で決めてから書き換える。下はサウナ・温浴ジャンルの記入例。",
+
+  "account": {
+    "genre": "都内サウナ・温浴の楽しみ方",
+    "target": "20〜40代の会社員。仕事帰りや休日に気軽にととのいたい初心者〜中級者",
+    "promise": "保存すれば次の休みに迷わない、都内サウナの選び方と入り方",
+    "tone": "親しみやすく、具体的。数字と手順で伝える。誇張しない",
+    "persona_notes": "勤務先の内部情報・未公開情報・特定施設の悪口は書かない"
+  },
+
+  "pillars": [
+    {"name": "入り方・ととのい方のコツ", "ratio": 0.35},
+    {"name": "エリア別おすすめ（施設の公開情報ベース）", "ratio": 0.30},
+    {"name": "持ち物・グッズ紹介", "ratio": 0.20},
+    {"name": "あるある・共感ネタ", "ratio": 0.15}
+  ],
+
+  "monetization": {
+    "offers": [
+      {"name": "サウナグッズ（楽天ROOM／Amazonアソシエイト）", "type": "affiliate", "cta": "プロフィールのリンクから"},
+      {"name": "施設・体験予約（ASP経由）", "type": "affiliate", "cta": "プロフィールのリンクから"}
+    ],
+    "pr_ratio": 0.15,
+    "profile_link": "lit.link などのリンクまとめ（作成後に記入）"
+  },
+
+  "schedule": {
+    "posts_per_week": 7,
+    "times": ["07:30", "12:15", "21:00"],
+    "type_mix": {"CAROUSEL": 0.6, "REELS": 0.3, "IMAGE": 0.1}
+  },
+
+  "auto_approve": false,
+  "pr_label": "【PR】",
+  "media_base_url": "https://<公開URL>/instagram-auto/media/",
+
+  "claude": {"model": "claude-opus-5-5", "effort": "medium"},
+
+  "instagram_api": {
+    "host": "graph.instagram.com",
+    "version": "v24.0",
+    "insight_metrics": ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions"]
+  },
+
+  "brand": {"bg": "#F6F1E9", "ink": "#1F2A2E", "accent": "#D9643A", "handle": "@your_account"}
+}

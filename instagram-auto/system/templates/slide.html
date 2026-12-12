@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;800&display=block" rel="stylesheet">
+<style>
+  :root { --bg: {{bg}}; --ink: {{ink}}; --accent: {{accent}}; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans JP", "Hiragino Sans", "WenQuanYi Zen Hei", sans-serif;
+    padding: 110px 96px; display: flex; flex-direction: column; position: relative;
+  }
+  .no { font-size: 34px; font-weight: 800; color: var(--accent); letter-spacing: .08em; }
+  h1 { white-space: pre-line; font-size: 76px; line-height: 1.32; font-weight: 800; margin-top: 36px; word-break: auto-phrase; }
+  .cover h1 { font-size: 104px; margin-top: auto; }
+  .cover .no { order: -1; }
+  .bar { width: 120px; height: 12px; background: var(--accent); margin: 48px 0; border-radius: 6px; }
+  p { font-size: 44px; line-height: 1.75; font-weight: 500; white-space: pre-wrap; word-break: auto-phrase; }
+  .cover p { font-size: 40px; opacity: .8; margin-bottom: auto; }
+  .foot { position: absolute; left: 96px; right: 96px; bottom: 72px; display: flex;
+          justify-content: space-between; font-size: 30px; font-weight: 500; opacity: .65; }
+  .last { background: var(--ink); color: var(--bg); }
+  .last .bar { background: var(--accent); }
+</style>
+</head>
+<body class="{{cls}}">
+  <div class="no">{{no}}</div>
+  <h1>{{title}}</h1>
+  <div class="bar"></div>
+  <p>{{body}}</p>
+  <div class="foot"><span>{{handle}}</span><span>{{page}}</span></div>
+</body>
+</html>
