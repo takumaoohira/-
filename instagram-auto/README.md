@@ -22,6 +22,20 @@
 
 自動フォロー・自動いいね・自動コメントは規約違反のため実装していません。公式 API での「投稿」と「分析」だけを行います。
 
+## 手動投稿モード（現在の運用）
+
+投稿は人が Instagram アプリで行い、準備だけを自動化する運用です。Meta の開発者アプリ・トークン・Claude API キーは不要です。
+
+| 時刻 | 内容 |
+|---|---|
+| 毎朝 6:00ごろ | Claude の予約タスクが今日の 1 本を作成（`daily.py status` → 投稿を書く → `daily.py add`）。画像・リール動画にして、デフォルトブランチに保存 |
+| 毎朝 7:00ごろ | 別の予約タスクが「今日の投稿」の準備を確認してスマホに通知 |
+| 好きな時間 | **今日の投稿ページ** を開いて、素材を保存 → キャプションをコピー → Instagram で投稿 |
+
+- 今日の投稿ページ：https://github.com/takumaoohira/-/blob/claude/mont-saint-michel-game/instagram-auto/today/README.md
+- 成果や要望は `data/notes.md` に書くと、翌朝からの投稿づくりに反映されます。
+- GitHub Actions の自動投稿は `IG_AUTOMATION` を設定しない限り動きません（下の「投稿まで自動」の手順は、将来切り替えるとき用）。
+
 ## ファイル
 
 | パス | 内容 |
@@ -31,15 +45,18 @@
 | `system/generate.py` | 投稿案の生成（Claude API） |
 | `system/render.py` | 原稿の画像化（Playwright） |
 | `system/approve.py` | 一覧・確認・承認・スキップ・素材の紐付け |
+| `system/daily.py` | 手動投稿モード：今日の 1 本の追加と「今日の投稿」ページ作成 |
 | `system/publish.py` | 自動投稿（Instagram API） |
 | `system/insights.py` | 成果の取得、アクセストークンの更新 |
 | `system/templates/slide.html` | カルーセル画像のデザイン |
 | `data/queue.json` | 投稿キュー（自動生成。手で直してもよい） |
 | `data/insights.json` | 成果データ（自動生成） |
 | `media/` | 投稿する画像・動画 |
+| `today/README.md` | 今日の投稿ページ（毎朝更新） |
+| `data/notes.md` | 運用メモ（成果・要望） |
 | `../.github/workflows/instagram-auto.yml` | 定期実行の設定 |
 
-## 初期設定
+## 初期設定（投稿まで自動にする場合）
 
 ### 1. Instagram と API
 1. Instagram アプリでアカウントを **プロアカウント（クリエイター）** に切り替える。
