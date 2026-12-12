@@ -1,0 +1,47 @@
+{
+  "account": {
+    "genre": "都内サウナ・温浴の楽しみ方",
+    "target": "20〜40代の会社員。仕事帰りや休日に気軽にととのいたいサウナ初心者〜中級者。都内在住・在勤",
+    "promise": "保存すれば次の休みに迷わない。都内サウナ・温浴施設の選び方、入り方、持ち物を具体的に",
+    "tone": "親しみやすく、具体的。手順と数字で伝える。誇張しない。体調への配慮を忘れない",
+    "persona_notes": "温浴施設の現場をよく知る立場の視点で、初心者がつまずく所を先回りして伝える。ただし勤務先の名前・内部情報・未公開情報・スタッフや利用者の個人的な話は書かない。勤務先と競合する施設の評価や比較、特定施設の悪口も書かない。施設の料金・営業時間・設備は断定せず『最新情報は公式で確認』と添える。医療効果（治る・痩せる等）は書かない。飲酒後・体調不良時の入浴は勧めない"
+  },
+
+  "pillars": [
+    {"name": "入り方・ととのい方のコツ（初心者向け手順、マナー、水風呂・外気浴、時間の目安）", "ratio": 0.35},
+    {"name": "シーン別の施設の選び方（エリア・目的・予算・設備で選ぶ。公開情報ベース）", "ratio": 0.25},
+    {"name": "持ち物・グッズ紹介（サウナハット、タオル、ポーチ、スキンケア等）", "ratio": 0.20},
+    {"name": "あるある・共感ネタ（サウナ好きの日常、初めての失敗談）", "ratio": 0.15},
+    {"name": "季節ネタ（冬の外気浴、夏の水風呂、年末年始・連休の混雑回避）", "ratio": 0.05}
+  ],
+
+  "monetization": {
+    "offers": [
+      {"name": "サウナグッズ（楽天ROOM・Amazonアソシエイト）", "type": "affiliate", "cta": "プロフィールのリンクからまとめて見られます"},
+      {"name": "温浴施設・サウナ体験の予約（ASP経由）", "type": "affiliate", "cta": "プロフィールのリンクから"},
+      {"name": "施設・メーカーからのPR案件（フォロワー1万人前後から）", "type": "pr", "cta": "投稿ごとに設定"}
+    ],
+    "pr_ratio": 0.15,
+    "profile_link": "lit.link などのリンクまとめ（作成後に記入）"
+  },
+
+  "schedule": {
+    "posts_per_week": 7,
+    "times": ["07:30", "12:15", "21:00"],
+    "type_mix": {"CAROUSEL": 0.6, "REELS": 0.3, "IMAGE": 0.1}
+  },
+
+  "auto_approve": false,
+  "pr_label": "【PR】",
+  "media_base_url": "https://<公開URL>/instagram-auto/media/",
+
+  "claude": {"model": "claude-opus-5-5", "effort": "medium"},
+
+  "instagram_api": {
+    "host": "graph.instagram.com",
+    "version": "v24.0",
+    "insight_metrics": ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions"]
+  },
+
+  "brand": {"bg": "#F6F1E9", "ink": "#1F2A2E", "accent": "#D9643A", "handle": "@your_account"}
+}
