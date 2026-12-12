@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1080px; overflow: hidden; }
+  .ic { width: 1080px; height: 1080px; position: relative; display: none; place-items: center; }
+  :target, .show { display: grid; }
+  .navy { background: #1C2529; color: #EFE6D6; }
+  .cream { background: #EFE8DC; color: #1C2529; }
+  .mincho { font-family: "Shippori Mincho", serif; }
+  .serif { font-family: "Cormorant Garamond", serif; }
+  /* A：明朝の「夜」＋小さな月 */
+  #a .k { font-size: 520px; line-height: 1; font-weight: 500; transform: translateY(-10px); }
+  #a .moon { position: absolute; width: 62px; height: 62px; border-radius: 50%; background: #C9693F; top: 300px; right: 300px; }
+  /* B：月と湯気の線画 */
+  #b svg { width: 780px; height: 780px; transform: translate(10px, -10px); }
+  /* C：欧文ワードマーク */
+  #c .w { text-align: center; }
+  #c .w b { display: block; font-weight: 500; font-size: 270px; line-height: .92; letter-spacing: .01em; }
+  #c .w i { display: block; font-size: 196px; line-height: 1; color: #C9693F; }
+  #c .w s { display: block; text-decoration: none; font-size: 54px; letter-spacing: .5em; margin-top: 34px; padding-left: .5em; opacity: .75; }
+  /* D：生成りに縦書き */
+  #d .v { writing-mode: vertical-rl; font-size: 178px; font-weight: 500; letter-spacing: .08em; line-height: 1.1; }
+  #d .v em { font-style: normal; color: #B85A33; }
+  #d .rule { display: none; position: absolute; bottom: 250px; width: 90px; height: 3px; background: #1C2529; opacity: .5; }
+</style></head>
+<body>
+<div class="ic navy mincho" id="a"><div class="k">夜</div><div class="moon"></div></div>
+<div class="ic navy" id="b">
+  <svg viewBox="0 0 200 200" fill="none" stroke="#EFE6D6" stroke-width="3.2" stroke-linecap="round">
+    <path d="M128 34a40 40 0 1 0 38 52a32 32 0 1 1 -38 -52z" fill="#C9693F" stroke="none"/>
+    <path d="M58 168c-10-12 10-20 0-32s10-20 0-32"/>
+    <path d="M86 168c-10-12 10-20 0-32s10-20 0-32"/>
+    <path d="M114 168c-10-12 10-20 0-32s10-20 0-32"/>
+    <path d="M40 178h100" stroke-width="2.4" opacity=".55"/>
+  </svg>
+</div>
+<div class="ic navy serif" id="c"><div class="w"><b>yoru</b><i>sauna</i><s>TOKYO</s></div></div>
+<div class="ic cream mincho" id="d"><div class="v">夜<em>サ</em>ウナ</div><div class="rule"></div></div>
+</body></html>
