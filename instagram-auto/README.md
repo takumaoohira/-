@@ -7,11 +7,18 @@
 
 ```
 土曜夜  generate.py  Claude が翌週 7 本の原稿・キャプション・ハッシュタグを作る（過去の成果を参考にする）
-        render.py    カルーセル原稿を 1080×1350 の画像にする → media/
-日曜    approve.py   人が確認して承認（ready）。リールは撮影した動画を紐付け
-毎時    publish.py   予定時刻を過ぎた ready 投稿を公式 API で公開
+        render.py    カルーセル → 1080×1350 の画像、リール → 文字の縦型動画（1080×1920）を作り、
+                     NG 表現チェックに通ったものを自動承認（ready）
+毎時    publish.py   予定時刻を過ぎた ready 投稿を公式 API で公開（1 回 1 本まで）
 毎晩    insights.py  リーチ・保存・シェア・フォロワー数を data/insights.json に保存
+毎月1日 トークン更新  アクセストークン（60 日有効）を自動で更新（GH_PAT を登録した場合）
 ```
+
+**完全自動モード**（`config.json` の `auto_approve: true`、現在の設定）では、人の作業なしで生成から投稿まで回ります。
+- NG 表現（「治る」「痩せる」など）が見つかった投稿は自動承認されず、下書きのまま `error` に理由が残ります。
+- 予定時刻を 6 時間以上過ぎた投稿は、連投せずに次の空き枠へ自動で付け替えます。
+- 投稿に失敗すると GitHub から失敗のお知らせメールが届きます。
+- 内容を確認してから出したい週は `auto_approve` を `false` にして、`approve.py` で承認してください。
 
 自動フォロー・自動いいね・自動コメントは規約違反のため実装していません。公式 API での「投稿」と「分析」だけを行います。
 
@@ -45,10 +52,10 @@
 [Claude Console](https://platform.claude.com/) で API キーを作成する（週 1 回の生成なので費用は少額です）。
 
 ### 3. 画像の公開場所
-Instagram API は「インターネットから見える画像 URL」しか受け付けません。`media/` を公開できる場所を用意して、
-`config.json` の `media_base_url` に設定します。
-- このリポジトリを Cloudflare Pages などで公開している場合：`https://<サイト>/instagram-auto/media/`
-- リポジトリが公開の場合：`https://raw.githubusercontent.com/<ユーザー>/<リポジトリ>/main/instagram-auto/media/`
+Instagram API は「インターネットから見える画像 URL」しか受け付けません。このリポジトリは公開なので、
+GitHub Actions が `media/` の raw URL を自動で使います（設定不要）。リポジトリを非公開にした場合は、
+Cloudflare Pages などで `media/` を公開し、ワークフローの `MEDIA_BASE_URL` を書き換えてください。
+リールの動画は URL ではなく直接アップロードします。
 
 ### 4. 設定ファイル
 ```bash
@@ -65,6 +72,7 @@ cp system/config.example.json data/config.json
 | Secret | `ANTHROPIC_API_KEY` | Claude API キー |
 | Secret | `IG_USER_ID` | Instagram ユーザー ID |
 | Secret | `IG_ACCESS_TOKEN` | 長期アクセストークン |
+| Secret（任意） | `GH_PAT` | トークン自動更新用。Fine-grained トークンでこのリポジトリの「Secrets：Read and write」だけを許可 |
 | Variable | `IG_AUTOMATION` | `true`（これを入れるまで何も動きません） |
 
 定期実行は **デフォルトブランチ（main）にあるワークフローだけ** が動きます。作業ブランチをマージしてから有効になります。
@@ -88,7 +96,7 @@ python render.py                    # 画像化 → ../media/
 python approve.py --list            # 一覧
 python approve.py --show <id>       # 中身を確認
 python approve.py <id> <id>         # 承認
-python approve.py --media <id> reel.mp4   # リール素材を紐付け（media/ に置いてから）
+python approve.py --media <id> reel.mp4   # リールを実写動画に差し替え（media/ に置いてから）
 python publish.py --dry-run         # 投稿内容の確認
 python insights.py                  # 成果の取得と週次レポート
 python insights.py --refresh-token  # トークン更新（月 1 回。表示された値で Secret を更新）
@@ -100,5 +108,5 @@ python insights.py --refresh-token  # トークン更新（月 1 回。表示さ
 - PR・アフィリエイトを含む投稿（`is_pr: true`）には、キャプション冒頭に【PR】が自動で付きます（ステマ規制対応）。
 - 料金・営業時間など事実に関わる部分は、承認前に必ず自分で確認する。
 - 勤務先の副業規定を確認する。勤務先の内部情報は投稿しない。
-- 1 回の実行で公開するのは最大 2 本（連投防止）。Instagram API の投稿数上限は 24 時間あたり数十件です。
+- 1 回の実行で公開するのは 1 本まで（連投防止）。
 - 投稿が `failed` になったら `error` を確認し、直してから `status` を `ready` に戻すと再投稿されます。

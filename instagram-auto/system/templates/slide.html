@@ -7,7 +7,7 @@
 <style>
   :root { --bg: {{bg}}; --ink: {{ink}}; --accent: {{accent}}; }
   * { margin: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1350px; }
+  html, body { width: {{w}}px; height: {{h}}px; }
   body {
     background: var(--bg); color: var(--ink);
     font-family: "Noto Sans JP", "Hiragino Sans", "WenQuanYi Zen Hei", sans-serif;
@@ -23,6 +23,13 @@
   .foot { position: absolute; left: 96px; right: 96px; bottom: 72px; display: flex;
           justify-content: space-between; font-size: 30px; font-weight: 500; opacity: .65; }
   .last { background: var(--ink); color: var(--bg); }
+  /* リール（1080×1920）：中央寄せの大きなテロップ。上下はUIに隠れるので余白を広く */
+  .reel { padding: 300px 90px 420px; justify-content: center; }
+  .reel h1 { font-size: 96px; line-height: 1.35; margin-top: 28px; }
+  .reel.cover h1 { font-size: 120px; margin-top: 28px; }
+  .reel.cover p { margin-bottom: 0; }
+  .reel p { font-size: 50px; }
+  .reel .foot { bottom: 360px; }
   .last .bar { background: var(--accent); }
 </style>
 </head>

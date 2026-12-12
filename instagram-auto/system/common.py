@@ -49,6 +49,26 @@ def save_queue(queue: list[dict]) -> None:
     QUEUE_PATH.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def media_base_url(cfg: dict) -> str:
+    """画像の公開 URL。GitHub Actions では MEDIA_BASE_URL（リポジトリの raw URL）が自動で入る。"""
+    return (os.environ.get("MEDIA_BASE_URL") or cfg.get("media_base_url", "")).rstrip("/") + "/"
+
+
+# 自動承認の前に弾く表現（医療効果の断定・誇大表現など）。見つかったら下書きのまま止める
+NG_WORDS = ["治る", "治ります", "痩せる", "痩せます", "デトックス", "免疫力が上が", "絶対", "必ず効", "病気が", "完治",
+            "最強", "日本一", "No.1", "ナンバーワン"]
+
+
+def lint(post: dict) -> list[str]:
+    text = post.get("caption", "") + "".join(s["title"] + s["body"] for s in post.get("slides", []))
+    problems = [f"NG表現「{w}」" for w in NG_WORDS if w in text]
+    if post.get("type") == "CAROUSEL" and not 2 <= len(post.get("slides", [])) <= 10:
+        problems.append("カルーセルの枚数が 2〜10 枚ではない")
+    if len(post.get("caption", "")) > 2000:
+        problems.append("キャプションが長すぎる")
+    return problems
+
+
 def now_jst() -> datetime:
     return datetime.now(JST)
 
@@ -105,7 +125,19 @@ class InstagramAPI:
             time.sleep(5)
         raise RuntimeError("メディア処理がタイムアウトしました")
 
-    def publish(self, post_type: str, urls: list[str], caption: str) -> str:
+    def _upload_video(self, path: Path, **params) -> str:
+        """動画は公開 URL を使わず、ファイルを直接アップロードする（resumable upload）。"""
+        cid = self._req("POST", f"{self.user_id}/media", upload_type="resumable", **params)["id"]
+        data = path.read_bytes()
+        api_ver = self.base.rsplit("/", 1)[1]
+        r = self.s.post(f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{cid}", data=data, timeout=300,
+                        headers={"Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(data))})
+        if r.status_code >= 400:
+            raise RuntimeError(f"動画アップロード失敗 {r.status_code}: {r.text[:300]}")
+        self._wait_ready(cid, timeout=600)
+        return cid
+
+    def publish(self, post_type: str, urls: list[str], caption: str, files: list[Path] | None = None) -> str:
         uid = self.user_id
         if post_type == "CAROUSEL":
             if not 2 <= len(urls) <= 10:
@@ -119,8 +151,7 @@ class InstagramAPI:
             cid = self._req("POST", f"{uid}/media", media_type="CAROUSEL",
                             children=",".join(children), caption=caption)["id"]
         elif post_type == "REELS":
-            cid = self._req("POST", f"{uid}/media", media_type="REELS", video_url=urls[0],
-                            caption=caption, share_to_feed="true")["id"]
+            cid = self._upload_video(files[0], media_type="REELS", caption=caption, share_to_feed="true")
         else:
             cid = self._req("POST", f"{uid}/media", image_url=urls[0], caption=caption)["id"]
         self._wait_ready(cid)

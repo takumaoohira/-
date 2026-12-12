@@ -1,18 +1,20 @@
 # Instagram 自動運用（instagram-auto/）
 # リポジトリの Variables に IG_AUTOMATION=true を設定するまで何も実行されない。
+# 定期実行はデフォルトブランチにあるこのファイルだけが動く。
 name: instagram-auto
 
 on:
   schedule:
     - cron: "7 * * * *"      # 毎時：予定時刻を過ぎた ready 投稿を公開
-    - cron: "23 13 * * 6"    # 毎週土曜 22:23 JST：翌週分を生成・画像化
+    - cron: "23 13 * * 6"    # 毎週土曜 22:23 JST：翌週分を生成・画像/動画化・自動承認
     - cron: "41 15 * * *"    # 毎日 0:41 JST：成果を取得
+    - cron: "53 1 1 * *"     # 毎月1日 10:53 JST：アクセストークンを更新
   workflow_dispatch:
     inputs:
       task:
         description: "実行する処理"
         type: choice
-        options: [publish, generate, insights]
+        options: [publish, generate, insights, refresh-token]
         default: publish
 
 permissions:
@@ -33,26 +35,53 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      TASK: ${{ github.event.inputs.task || (github.event.schedule == '23 13 * * 6' && 'generate') || (github.event.schedule == '41 15 * * *' && 'insights') || 'publish' }}
+      # 公開リポジトリなので、media/ の画像は raw URL でそのまま Instagram に渡せる
+      MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/instagram-auto/media/
+      TASK: ${{ github.event.inputs.task || (github.event.schedule == '23 13 * * 6' && 'generate') || (github.event.schedule == '41 15 * * *' && 'insights') || (github.event.schedule == '53 1 1 * *' && 'refresh-token') || 'publish' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - if: env.TASK == 'generate'
+
+      - name: 生成・画像/動画化・自動承認
+        if: env.TASK == 'generate'
         run: |
           python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg > /dev/null
           python generate.py
           python render.py
-      - if: env.TASK == 'publish'
+
+      - name: 公開
+        if: env.TASK == 'publish'
         run: python publish.py
-      - if: env.TASK == 'insights'
+
+      - name: 成果の取得
+        if: env.TASK == 'insights'
         run: python insights.py
+
+      - name: アクセストークンの更新（GH_PAT がある場合）
+        if: env.TASK == 'refresh-token'
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::GH_PAT が未設定のため自動更新できません。60日以内に手動で IG_ACCESS_TOKEN を更新してください"
+            exit 0
+          fi
+          NEW=$(python insights.py --refresh-token --raw)
+          echo "::add-mask::$NEW"
+          gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}" --body "$NEW"
+          echo "IG_ACCESS_TOKEN を更新しました"
+
       - name: キューと成果をコミット
+        if: always() && env.TASK != 'refresh-token'
         run: |
           git config user.name "instagram-auto"
           git config user.email "instagram-auto@users.noreply.github.com"
           git add ../data ../media
-          git diff --cached --quiet || git commit -m "instagram-auto: ${TASK} $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "instagram-auto: ${TASK} $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

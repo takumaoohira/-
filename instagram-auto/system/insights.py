@@ -15,12 +15,18 @@ from common import INSIGHTS_PATH, InstagramAPI, load_config, load_queue, now_jst
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh-token", action="store_true")
+    ap.add_argument("--raw", action="store_true", help="新しいトークンだけを出力（自動更新用）")
     a = ap.parse_args()
     cfg = load_config()
     api = InstagramAPI(cfg)
 
     if a.refresh_token:
         r = api.refresh_token()
+        if a.raw:
+            if "access_token" not in r:
+                raise SystemExit(f"トークン更新に失敗：{r}")
+            print(r["access_token"])
+            return
         if "access_token" in r:
             print(f"新しいトークンを取得しました（有効 {r.get('expires_in', 0) // 86400} 日）。"
                   "GitHub の Secrets『IG_ACCESS_TOKEN』を更新してください。")

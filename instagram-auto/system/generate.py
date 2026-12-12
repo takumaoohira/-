@@ -29,7 +29,7 @@ POST_SCHEMA = {
                     "hook": {"type": "string", "description": "1枚目／冒頭1秒で止める一言（20字以内）"},
                     "slides": {
                         "type": "array",
-                        "description": "CAROUSEL は 5〜8 枚（1枚目=hook、最後=保存/フォロー誘導）。REELS は台本のカット割り。IMAGE は1枚",
+                        "description": "CAROUSEL は 5〜8 枚（1枚目=hook、最後=保存/フォロー誘導）。REELS は文字だけの縦型動画として自動生成されるので、4〜6 カットのテロップ（title=大きな文字 15 字以内、body=補足 40 字以内、撮影指示は書かない。最後のカットは保存/フォロー誘導）。IMAGE は 1 枚",
                         "items": {
                             "type": "object",
                             "properties": {"title": {"type": "string"}, "body": {"type": "string"}},
@@ -40,7 +40,7 @@ POST_SCHEMA = {
                     "caption": {"type": "string", "description": "300〜800字。1行目で要点、最後に保存・フォロー・リンク誘導"},
                     "hashtags": {"type": "array", "items": {"type": "string"}, "description": "8〜15個。# は付けない"},
                     "is_pr": {"type": "boolean", "description": "アフィリエイト・PR を含むなら true"},
-                    "visual_notes": {"type": "string", "description": "REELS/IMAGE で撮る・用意する素材の指示"},
+                    "visual_notes": {"type": "string", "description": "あとで実写素材に差し替える場合の撮影アイデア（任意。自動投稿には使わない）"},
                 },
                 "required": ["type", "pillar", "hook", "slides", "caption", "hashtags", "is_pr", "visual_notes"],
                 "additionalProperties": False,
