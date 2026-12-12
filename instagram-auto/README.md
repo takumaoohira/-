@@ -53,9 +53,9 @@
 
 ### 3. 画像の公開場所
 Instagram API は「インターネットから見える画像 URL」しか受け付けません。このリポジトリは公開なので、
-GitHub Actions が `media/` の raw URL を自動で使います（設定不要）。リポジトリを非公開にした場合は、
+GitHub Actions が `media/` を jsDelivr（GitHub の公開ファイルを配信する CDN）の URL で自動的に渡します（設定不要）。リポジトリを非公開にした場合は、
 Cloudflare Pages などで `media/` を公開し、ワークフローの `MEDIA_BASE_URL` を書き換えてください。
-リールの動画は URL ではなく直接アップロードします。
+リールの動画も同じ公開 URL から Instagram が取り込みます。
 
 ### 4. 設定ファイル
 ```bash

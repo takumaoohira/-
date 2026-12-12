@@ -100,7 +100,7 @@ class InstagramAPI:
         import requests  # 遅延 import（生成だけなら不要）
         self.s = requests.Session()
         api = cfg.get("instagram_api", {})
-        self.base = f"https://{api.get('host', 'graph.instagram.com')}/{api.get('version', 'v24.0')}"
+        self.base = f"https://{api.get('host', 'graph.instagram.com')}/{api.get('version', 'v27.0')}"
         self.user_id = env("IG_USER_ID")
         self.token = env("IG_ACCESS_TOKEN")
 
@@ -114,7 +114,7 @@ class InstagramAPI:
         return body
 
     # --- 公開 ---
-    def _wait_ready(self, container_id: str, timeout: int = 300) -> None:
+    def _wait_ready(self, container_id: str, timeout: int = 600) -> None:
         end = time.time() + timeout
         while time.time() < end:
             st = self._req("GET", container_id, fields="status_code").get("status_code")
@@ -122,20 +122,8 @@ class InstagramAPI:
                 return
             if st in ("ERROR", "EXPIRED"):
                 raise RuntimeError(f"メディア処理に失敗：{st}")
-            time.sleep(5)
+            time.sleep(15)
         raise RuntimeError("メディア処理がタイムアウトしました")
-
-    def _upload_video(self, path: Path, **params) -> str:
-        """動画は公開 URL を使わず、ファイルを直接アップロードする（resumable upload）。"""
-        cid = self._req("POST", f"{self.user_id}/media", upload_type="resumable", **params)["id"]
-        data = path.read_bytes()
-        api_ver = self.base.rsplit("/", 1)[1]
-        r = self.s.post(f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{cid}", data=data, timeout=300,
-                        headers={"Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(data))})
-        if r.status_code >= 400:
-            raise RuntimeError(f"動画アップロード失敗 {r.status_code}: {r.text[:300]}")
-        self._wait_ready(cid, timeout=600)
-        return cid
 
     def publish(self, post_type: str, urls: list[str], caption: str, files: list[Path] | None = None) -> str:
         uid = self.user_id
@@ -151,7 +139,8 @@ class InstagramAPI:
             cid = self._req("POST", f"{uid}/media", media_type="CAROUSEL",
                             children=",".join(children), caption=caption)["id"]
         elif post_type == "REELS":
-            cid = self._upload_video(files[0], media_type="REELS", caption=caption, share_to_feed="true")
+            cid = self._req("POST", f"{uid}/media", media_type="REELS", video_url=urls[0],
+                            caption=caption, share_to_feed="true")["id"]
         else:
             cid = self._req("POST", f"{uid}/media", image_url=urls[0], caption=caption)["id"]
         self._wait_ready(cid)

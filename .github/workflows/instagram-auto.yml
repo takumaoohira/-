@@ -35,8 +35,8 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      # 公開リポジトリなので、media/ の画像は raw URL でそのまま Instagram に渡せる
-      MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/instagram-auto/media/
+      # 公開リポジトリの media/ を jsDelivr（正しい Content-Type で配信）経由で Instagram に渡す。コミット固定なのでキャッシュずれなし
+      MEDIA_BASE_URL: https://cdn.jsdelivr.net/gh/${{ github.repository }}@${{ github.sha }}/instagram-auto/media/
       TASK: ${{ github.event.inputs.task || (github.event.schedule == '23 13 * * 6' && 'generate') || (github.event.schedule == '41 15 * * *' && 'insights') || (github.event.schedule == '53 1 1 * *' && 'refresh-token') || 'publish' }}
     steps:
       - uses: actions/checkout@v4

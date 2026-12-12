@@ -64,14 +64,14 @@
   },
   "auto_approve": true,
   "pr_label": "【PR】",
-  "media_base_url": "https://raw.githubusercontent.com/takumaoohira/-/<デフォルトブランチ>/instagram-auto/media/",
+  "media_base_url": "https://cdn.jsdelivr.net/gh/takumaoohira/-@<コミットID>/instagram-auto/media/",
   "claude": {
     "model": "claude-opus-5-5",
     "effort": "medium"
   },
   "instagram_api": {
     "host": "graph.instagram.com",
-    "version": "v24.0",
+    "version": "v27.0",
     "insight_metrics": [
       "reach",
       "views",

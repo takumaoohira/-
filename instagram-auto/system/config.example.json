@@ -39,7 +39,7 @@
 
   "instagram_api": {
     "host": "graph.instagram.com",
-    "version": "v24.0",
+    "version": "v27.0",
     "insight_metrics": ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions"]
   },
 
