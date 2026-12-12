@@ -86,7 +86,7 @@
     "bg": "#F6F1E9",
     "ink": "#1F2A2E",
     "accent": "#D9643A",
-    "handle": "@your_account"
+    "handle": "@yorusauna.tokyo"
   },
   "_media_base_url_note": "GitHub Actions では自動で正しい URL が入るので、手元で publish するときだけ使う"
 }
