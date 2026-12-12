@@ -32,7 +32,15 @@ POST_SCHEMA = {
                         "description": "CAROUSEL は 5〜8 枚（1枚目=hook、最後=保存/フォロー誘導）。REELS は文字だけの縦型動画として自動生成されるので、4〜6 カットのテロップ（title=大きな文字 15 字以内、body=補足 40 字以内、撮影指示は書かない。最後のカットは保存/フォロー誘導）。IMAGE は 1 枚",
                         "items": {
                             "type": "object",
-                            "properties": {"title": {"type": "string"}, "body": {"type": "string"}},
+                            "properties": {
+                                "title": {"type": "string", "description": "**強調** でマーカー"},
+                                "body": {"type": "string"},
+                                "icon": {"type": "string", "description": "イラストのキー（system/DESIGN.md）"},
+                                "point": {"type": "string", "description": "Point ボックスの具体的な一言（35字以内）"},
+                                "items": {"type": "array", "items": {"type": "string"}, "description": "箇条書き 3〜5 個"},
+                                "layout": {"type": "string", "enum": ["point", "check", "list", "steps", "compare"]},
+                                "tag": {"type": "string", "description": "1枚目の左上ラベル"},
+                            },
                             "required": ["title", "body"],
                             "additionalProperties": False,
                         },
@@ -57,7 +65,10 @@ SYSTEM = """あなたは日本の Instagram 運用のプロ編集者です。保
 - 誇大表現・医療効果の断定（「治る」「痩せる」等）をしない。
 - アフィリエイトや PR を含む投稿は is_pr を true にする（キャプション冒頭の【PR】表記はシステムが付ける）。
 - 他者の著作物・画像の無断利用を前提にしない。
-- 過去の投稿と同じ切り口を繰り返さない。成果の良かった型は活かす。"""
+- 過去の投稿と同じ切り口を繰り返さない。成果の良かった型は活かす。
+- スライドは 1枚1メッセージ。各スライドに icon と point を付け、途中に 1枚 steps / check / compare の図解を入れる。
+  タイトルの肝の言葉は **強調**。使えるイラストのキー：scene sauna stove thermo cold shower chair rest towel hat
+  bucket water clock yen food book train moon sun snow calendar check bag phone chat caution cycle hairtie skincare shirt"""
 
 
 def performance_summary() -> str:

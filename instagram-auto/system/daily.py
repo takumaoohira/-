@@ -6,8 +6,10 @@
   python system/daily.py page [--date YYYY-MM-DD]   # 今日の投稿ページだけ作り直す
 
 post.json の形（generate.py と同じ項目）：
-  {"type": "CAROUSEL|REELS|IMAGE", "pillar": "...", "hook": "...", "slides": [{"title": "...", "body": "..."}],
+  {"type": "CAROUSEL|REELS|IMAGE", "pillar": "...", "hook": "...",
+   "slides": [{"title": "...", "body": "...", "icon": "...", "point": "...", "items": [...], "layout": "..."}],
    "caption": "...", "hashtags": ["..."], "is_pr": false, "visual_notes": "..."}
+  スライドの項目（イラスト・Point・チェックリスト・手順・比較など）は system/DESIGN.md を参照。
 """
 from __future__ import annotations
 
@@ -66,6 +68,9 @@ def cmd_status(cfg: dict, q: list[dict]) -> None:
     print("\nアカウント設定：")
     print(json.dumps({"account": cfg["account"], "pillars": cfg["pillars"], "monetization": cfg["monetization"]},
                      ensure_ascii=False, indent=2))
+    design = Path(__file__).parent / "DESIGN.md"
+    if design.exists() and not p:
+        print("\n" + design.read_text(encoding="utf-8"))
     if NOTES.exists():
         print("\n運用メモ（成果・オーナーからの要望）：\n" + NOTES.read_text(encoding="utf-8"))
 
