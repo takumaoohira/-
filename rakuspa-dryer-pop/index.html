@@ -6,196 +6,238 @@
 <title>ドライヤーの使い方｜RAKU SPA 1010 神田</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho+B1:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Shippori+Mincho+B1:wght@500;600;700;800&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   @page { size: A4 portrait; margin: 0; }
   :root{
-    --ink:#2a2521;
-    --sub:#73685f;
-    --line:#ddd3c7;
-    --paper:#faf7f2;
-    --mocha:#8c7462;
-    --gold:#a88a62;
-    --cool:#5b8196;
-    --warm:#b7684a;
+    --ink:#3a2c22;
+    --sub:#6e5a4b;
+    --bronze:#9b7552;
+    --bronze-d:#7a573a;
+    --glass:linear-gradient(145deg, rgba(255,253,250,.80) 0%, rgba(255,250,244,.58) 100%);
+    --glass-line:rgba(255,255,255,.85);
+    --shadow:0 1.2mm 5mm rgba(110,80,50,.16), inset 0 0 0 .3mm rgba(255,255,255,.55);
+    --jp:"Shippori Mincho B1", serif;
+    --en:"Cormorant Garamond", serif;
+    --cn:"Noto Serif SC", serif;
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
-  html,body{ background:#e6e0d7; }
+  html,body{ background:#d9cfc2; }
   body{
-    font-family:"Zen Kaku Gothic New", sans-serif;
-    color:var(--ink);
+    font-family:var(--jp); color:var(--ink);
     font-variant-numeric: lining-nums;
     -webkit-print-color-adjust:exact; print-color-adjust:exact;
   }
-  .serif-en{ font-family:"Cormorant Garamond", serif; }
+  .en{ font-family:var(--en); }
+  .cn{ font-family:var(--cn); }
+
   .sheet{
-    width:210mm; height:297mm; margin:16px auto;
-    background:var(--paper);
-    position:relative; overflow:hidden;
-    display:flex; flex-direction:column;
-    box-shadow:0 6px 28px rgba(0,0,0,.14);
+    position:relative; width:210mm; height:297mm; margin:16px auto; overflow:hidden;
+    background:#efe3d4 url("img/bg-stone.jpg") center / 210mm 297mm no-repeat;
+    box-shadow:0 6px 28px rgba(0,0,0,.18);
+  }
+  /* 上部の光のにじみ */
+  .sheet::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(70% 22% at 55% 9%, rgba(255,250,242,.75), rgba(255,250,242,0) 70%),
+      linear-gradient(180deg, rgba(250,243,234,.25) 0%, rgba(250,243,234,0) 30%);
   }
 
-  .sheet > section{ flex-shrink:0; }
-  /* ===== HERO ===== */
-  .hero{
-    position:relative; height:89mm;
-    padding:12mm 0 0 15mm;
-    background:linear-gradient(180deg,#efe8de 0%, #f6f1ea 70%, var(--paper) 100%);
+  /* ===== タイトル ===== */
+  .head{ position:absolute; left:0; right:0; top:11mm; text-align:center; }
+  .brand{
+    display:flex; align-items:center; justify-content:center; gap:5mm;
+    font-family:var(--en); font-weight:600; font-size:19pt; letter-spacing:.12em; color:var(--ink);
   }
-  .hero::after{
-    content:""; position:absolute; left:15mm; right:15mm; bottom:0;
-    border-bottom:1px solid var(--line);
+  .brand::before,.brand::after{ content:""; width:16mm; height:.3mm; background:var(--bronze); opacity:.7; }
+  .pill{
+    display:inline-block; margin-top:2mm;
+    background:linear-gradient(180deg,#a88463,#8a6647); color:#fff;
+    border-radius:10mm; padding:1mm 6mm; font-size:10pt; letter-spacing:.14em;
+    box-shadow:0 .6mm 1.6mm rgba(90,60,35,.25);
   }
-  .arch{
-    position:absolute; right:17mm; top:8mm;
-    width:70mm; height:84mm;
-    border-radius:35mm 35mm 0 0;
-    background:radial-gradient(120% 80% at 50% 30%, #fff 0%, #f4eee6 60%, #ebe2d6 100%);
-    border:1px solid #e2d8cb; border-bottom:none;
+  .pill .en{ font-size:11pt; letter-spacing:.08em; margin-left:2mm; }
+  h1{
+    margin-top:2.5mm;
+    font-family:var(--jp); font-weight:800; font-size:44pt; letter-spacing:.06em; line-height:1.1;
+    background:linear-gradient(180deg,#4a382b 0%,#2f2219 60%,#5a4330 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 .5mm .8mm rgba(255,255,255,.7));
   }
-  .arch img{
-    position:absolute; left:50%; bottom:3mm; transform:translateX(-50%);
-    height:75mm; width:auto;
-    mix-blend-mode:multiply;
-  }
-  .arch .ring{
-    position:absolute; left:-4mm; right:-4mm; top:-4mm; height:88mm;
-    border-radius:39mm 39mm 0 0; border:1px solid var(--gold); border-bottom:none;
-    opacity:.55; pointer-events:none;
-  }
-  .hero-text{ position:relative; z-index:1; width:92mm; }
-  .eyebrow{
-    font-family:"Cormorant Garamond", serif; font-style:italic;
-    font-size:13pt; letter-spacing:.18em; color:var(--gold);
-  }
-  .hero h1{
-    font-family:"Shippori Mincho B1", serif; font-weight:800;
-    font-size:30pt; line-height:1.25; letter-spacing:.1em;
-    margin:3mm 0 4mm;
-  }
-  .hero h1 small{
-    display:block; font-family:"Cormorant Garamond", serif; font-weight:500;
-    font-size:17pt; letter-spacing:.42em; color:var(--mocha);
-    margin-bottom:1mm;
-  }
-  .lead{ font-size:9.8pt; line-height:1.8; color:var(--sub); letter-spacing:.04em; }
-  .model{
-    display:inline-flex; align-items:center; gap:3mm; margin-top:5mm;
-    font-size:9pt; letter-spacing:.12em; color:var(--ink);
-  }
-  .model .en{ font-family:"Cormorant Garamond", serif; font-size:14pt; letter-spacing:.2em; }
-  .model .bar{ width:10mm; height:1px; background:var(--gold); }
+  .sub-title{ margin-top:1.5mm; font-size:12pt; letter-spacing:.18em; color:var(--ink); }
+  .sub-title .en{ font-weight:600; font-size:14pt; }
 
-  /* ===== CONTROL ===== */
-  .control{
-    display:grid; grid-template-columns:60mm 1fr; gap:7mm; align-items:center;
-    padding:6mm 15mm 3mm;
-  }
-  .photo{
-    position:relative; border-radius:3mm; overflow:hidden;
-    border:1px solid var(--line); background:#fff;
-    aspect-ratio:4/3;
-  }
-  .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .photo svg{ position:absolute; inset:0; width:100%; height:100%; }
-  .photo svg text{ font-family:"Zen Kaku Gothic New", sans-serif; font-weight:700; }
-  .sec-title{ display:flex; align-items:baseline; gap:3mm; margin-bottom:2mm; }
-  .sec-title .serif-en{ font-size:17pt; letter-spacing:.16em; }
-  .sec-title span:last-child{ font-size:9pt; color:var(--sub); letter-spacing:.1em; }
-  .keys{ list-style:none; display:flex; flex-direction:column; gap:1.8mm; }
-  .keys li{ display:grid; grid-template-columns:17mm 1fr; align-items:center; gap:3mm; font-size:9.6pt; line-height:1.5; }
-  .key{
-    text-align:center; font-size:8.6pt; font-weight:700; letter-spacing:.06em;
-    border:1.4px solid currentColor; border-radius:5mm; padding:.8mm 0; background:#fff;
-  }
-  .k-temp{ color:var(--warm); } .k-mode{ color:var(--gold); } .k-air{ color:var(--cool); } .k-cold{ color:var(--cool); } .k-pow{ color:var(--ink); }
-  .keys b{ font-weight:700; }
-  .keys .flow{ color:var(--sub); font-size:8.8pt; }
+  /* ===== ドライヤー図 ===== */
+  .figure{ position:absolute; left:5mm; top:60mm; width:100mm; height:132mm; }
+  .figure svg{ width:100%; height:100%; overflow:visible; }
+  .figure .dryer{ filter:drop-shadow(1.5mm 2.5mm 2.5mm rgba(90,60,35,.28)); }
+  .lbl-jp{ font-family:"Shippori Mincho B1", serif; font-weight:700; fill:#3a2c22; }
+  .lbl-en{ font-family:"Cormorant Garamond", serif; font-weight:600; fill:#6e5a4b; }
+  .lbl-cn{ font-family:"Noto Serif SC", serif; fill:#6e5a4b; }
 
-  /* ===== STEPS ===== */
-  .steps-wrap{ padding:2mm 15mm 0; }
-  ol.steps{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:2.6mm 5mm; margin-top:0; }
-  .step{
-    position:relative; background:#fff; border:1px solid var(--line); border-radius:3mm;
-    padding:2.6mm 4mm 2.8mm 14mm;
+  /* ===== 手順カード ===== */
+  .steps{ position:absolute; left:107mm; right:10mm; top:62mm; display:flex; flex-direction:column; gap:2.8mm; list-style:none; }
+  .card{
+    position:relative; height:29.5mm;
+    display:grid; grid-template-columns:22mm 1fr; align-items:center; gap:4mm;
+    padding:0 3.5mm 0 6.5mm;
+    background:var(--glass); border:.3mm solid var(--glass-line); border-radius:4mm;
+    box-shadow:var(--shadow);
   }
-  .step .no{
-    position:absolute; left:4mm; top:2mm;
-    font-family:"Cormorant Garamond", serif; font-weight:500; font-size:24pt; line-height:1;
-    color:var(--gold);
+  .badge{
+    position:absolute; left:2.2mm; top:2.2mm; z-index:2;
+    width:8.5mm; height:8.5mm; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 35% 30%, #c9a681 0%, #9b7552 55%, #7a573a 100%);
+    color:#fff; font-family:var(--en); font-weight:600; font-size:15pt; line-height:1;
+    box-shadow:0 .5mm 1.2mm rgba(80,50,25,.35), inset 0 0 0 .35mm rgba(255,255,255,.35);
   }
-  .step h2{ font-size:11.3pt; font-weight:900; line-height:1.4; letter-spacing:.02em; }
-  .step p{ font-size:8.9pt; line-height:1.6; color:var(--sub); margin-top:.8mm; }
-  .step p b{ color:var(--ink); }
-  .step.wide{ grid-column:1 / -1; }
-  .step.cool .no{ color:var(--cool); }
-  .modes{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.5mm; margin-top:1.8mm; }
-  .mode{ border-left:2px solid var(--gold); padding:.2mm 0 .2mm 2.6mm; font-size:8.6pt; color:var(--sub); line-height:1.45; }
-  .mode strong{ display:block; font-family:"Cormorant Garamond", serif; font-weight:600; font-size:12.5pt; letter-spacing:.14em; color:var(--ink); }
+  .zoom{
+    width:22mm; height:22mm; border-radius:50%; overflow:hidden;
+    border:.9mm solid #fff; box-shadow:0 .8mm 2.2mm rgba(90,60,35,.25), 0 0 0 .3mm #d8c9b6;
+  }
+  .zoom img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .card h2{ font-size:14pt; font-weight:700; letter-spacing:.04em; line-height:1.3; }
+  .card .t-en{ font-family:var(--en); font-weight:600; font-size:10.5pt; color:var(--sub); margin-top:.6mm; }
+  .card .t-cn{ font-family:var(--cn); font-size:8.6pt; color:var(--sub); margin-top:.2mm; }
+  .card .lv-en{ display:block; font-family:var(--en); font-size:9pt; font-weight:600; color:var(--sub); letter-spacing:.06em; margin-top:.6mm; }
+  .card .where{ font-size:8pt; color:var(--bronze-d); letter-spacing:.06em; margin-top:.6mm; }
+  .levels{
+    display:inline-block; margin-top:1.2mm;
+    background:linear-gradient(180deg,#f1e2cf,#e6d2ba); border-radius:2mm;
+    padding:.5mm 3.5mm; font-size:12pt; font-weight:700; letter-spacing:.2em; color:var(--ink);
+  }
+  .levels small{ display:block; font-family:var(--en); font-size:9pt; font-weight:600; letter-spacing:.08em; color:var(--sub); margin-top:.3mm; }
+  .levels-wrap{ display:flex; align-items:flex-end; gap:2.5mm; margin-top:1mm; }
 
-  /* ===== CAUTION / FOOTER ===== */
-  .bottom{ margin-top:auto; padding:2mm 15mm 7mm; }
-  .caution{
-    display:grid; grid-template-columns:20mm 1fr; gap:4mm; align-items:center;
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    padding:2.4mm 0;
+  /* ===== MODE ===== */
+  .mode-panel{
+    position:absolute; left:10mm; right:10mm; top:192mm; height:72mm;
+    background:var(--glass); border:.3mm solid var(--glass-line); border-radius:5mm;
+    box-shadow:var(--shadow);
+    padding:4mm 5mm 2.5mm;
   }
-  .caution h3{ font-size:9.5pt; font-weight:900; letter-spacing:.2em; color:var(--warm); text-align:center; }
-  .caution h3 .serif-en{ display:block; font-size:9pt; letter-spacing:.2em; font-style:italic; font-weight:500; color:var(--gold); }
-  .caution ul{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:.6mm 5mm; }
-  .caution li{ font-size:8.6pt; line-height:1.55; padding-left:3mm; position:relative; }
-  .caution li::before{ content:""; position:absolute; left:0; top:.62em; width:1.2mm; height:1.2mm; border-radius:50%; background:var(--warm); }
-  footer{ display:flex; justify-content:space-between; align-items:flex-end; margin-top:3mm; }
-  .store{ font-family:"Cormorant Garamond", serif; font-size:14pt; letter-spacing:.2em; }
-  .note{ font-size:7.4pt; color:var(--sub); margin-top:.5mm; }
-  .help{ font-size:9.8pt; font-weight:700; letter-spacing:.05em; }
-  .help::before{ content:""; display:inline-block; width:8mm; height:1px; background:var(--gold); vertical-align:middle; margin-right:2.5mm; }
+  .mode-head{ display:flex; align-items:center; gap:4mm; }
+  .mode-pill{
+    flex:none; background:linear-gradient(180deg,#a88463,#8a6647); color:#fff;
+    border-radius:10mm; padding:.8mm 5.5mm; font-size:10pt; letter-spacing:.06em;
+    box-shadow:0 .6mm 1.6mm rgba(90,60,35,.25);
+  }
+  .mode-pill .en{ font-size:16pt; font-weight:600; letter-spacing:.1em; margin-right:1mm; }
+  .mode-head .msg{ border-left:.3mm solid var(--bronze); padding-left:4mm; }
+  .mode-head .msg b{ display:block; font-size:12.5pt; font-weight:700; letter-spacing:.06em; }
+  .mode-head .msg span{ font-size:8.4pt; color:var(--sub); }
+  .mode-head .msg .en{ font-size:10pt; font-weight:600; }
+  .modes{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:3mm; }
+  .mode{ text-align:center; padding:0 3.5mm; }
+  .mode + .mode{ border-left:.3mm solid rgba(155,117,82,.35); }
+  .icon{
+    width:10.5mm; height:10.5mm; margin:0 auto 1.2mm; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #c9a681 0%, #9b7552 55%, #7a573a 100%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 .6mm 1.4mm rgba(80,50,25,.3);
+  }
+  .icon svg{ width:6mm; height:6mm; }
+  .mode h3{ font-size:12pt; font-weight:700; letter-spacing:.04em; }
+  .mode h3 .en{ font-size:14pt; font-weight:700; letter-spacing:.06em; margin-right:1.5mm; }
+  .mode .m-sub{ font-size:8pt; white-space:nowrap; color:var(--sub); }
+  .mode .m-sub .en{ font-size:9.2pt; font-weight:600; }
+  .mode hr{ border:none; border-top:.3mm solid rgba(155,117,82,.35); margin:1.4mm 2mm; }
+  .mode .m-jp{ font-size:9.3pt; font-weight:600; line-height:1.5; }
+  .mode .m-en{ font-family:var(--en); font-weight:600; font-size:8.8pt; white-space:nowrap; color:var(--sub); line-height:1.25; margin-top:1mm; }
+  .mode .m-cn{ font-family:var(--cn); font-size:7.4pt; color:var(--sub); margin-top:.5mm; }
+  .mode-note{ text-align:center; font-size:7.4pt; color:var(--sub); margin-top:2mm; }
+
+  /* ===== 注意バー ===== */
+  .notes{
+    position:absolute; left:10mm; right:10mm; top:267mm; height:15mm;
+    display:grid; grid-template-columns:repeat(3,1fr); align-items:center;
+    background:var(--glass); border:.3mm solid var(--glass-line); border-radius:5mm;
+    box-shadow:var(--shadow); padding:0 3mm;
+  }
+  .note{ display:flex; align-items:center; gap:2.4mm; padding:0 2mm; }
+  .note + .note{ border-left:.3mm solid rgba(155,117,82,.35); }
+  .note .ic{
+    flex:none; width:9mm; height:9mm; border-radius:50%;
+    border:.4mm solid var(--bronze-d); display:flex; align-items:center; justify-content:center;
+  }
+  .note .ic svg{ width:5.4mm; height:5.4mm; }
+  .note b{ display:block; font-size:8.8pt; font-weight:700; line-height:1.35; }
+  .note > div > span, .note span span{ display:block; font-size:6.8pt; color:var(--sub); line-height:1.25; }
+  .note .en{ font-weight:600; font-size:7.8pt; }
+
+  /* ===== フッター ===== */
+  .foot{
+    position:absolute; left:0; right:0; top:284.5mm;
+    display:flex; align-items:center; justify-content:center; gap:6mm;
+  }
+  .foot::before,.foot::after{ content:""; width:18mm; height:.3mm; background:var(--bronze); opacity:.7; }
+  .store{ font-family:var(--en); font-weight:600; font-size:17pt; letter-spacing:.14em; }
+  .store .jp{ font-family:var(--jp); font-size:15pt; letter-spacing:.1em; }
+  .help{ position:absolute; right:10mm; top:285.6mm; text-align:right; font-size:6.8pt; color:var(--sub); line-height:1.35; }
 
   /* ===== スマホ ===== */
   @media screen and (max-width: 820px){
-    html,body{ background:var(--paper); }
-    .sheet{ width:100%; height:auto; margin:0; box-shadow:none; }
-    .hero{ height:auto; padding:30px 22px 0; display:flex; flex-direction:column; }
-    .hero::after{ left:22px; right:22px; }
-    .hero-text{ width:auto; }
-    .eyebrow{ font-size:15px; }
-    .hero h1{ font-size:32px; margin:12px 0 12px; }
-    .hero h1 small{ font-size:19px; }
-    .lead{ font-size:14px; }
-    .model{ font-size:12px; margin-top:14px; }
-    .model .en{ font-size:17px; }
-    .arch{ position:relative; right:auto; top:auto; align-self:center; margin:30px 0 0; width:250px; height:300px; border-radius:125px 125px 0 0; }
-    .arch .ring{ left:-12px; right:-12px; top:-12px; height:312px; border-radius:137px 137px 0 0; }
-    .arch img{ height:268px; bottom:8px; }
-    .control{ grid-template-columns:1fr; gap:18px; padding:28px 22px 16px; }
-    .sec-title .serif-en{ font-size:22px; }
-    .sec-title span:last-child{ font-size:12px; }
-    .keys{ gap:10px; }
-    .keys li{ grid-template-columns:64px 1fr; gap:12px; font-size:14px; }
-    .key{ font-size:12px; padding:3px 0; border-radius:20px; }
-    .keys .flow{ font-size:13px; }
-    .steps-wrap{ padding:8px 22px 0; }
-    ol.steps{ grid-template-columns:1fr; gap:12px; }
-    .step{ padding:14px 16px 14px 56px; min-height:0; border-radius:10px; }
-    .step .no{ left:16px; top:10px; font-size:30px; }
-    .step h2{ font-size:16px; }
-    .step p{ font-size:13.5px; }
-    .modes{ grid-template-columns:1fr; gap:8px; margin-top:8px; }
-    .mode{ font-size:13px; padding-left:10px; }
-    .mode strong{ font-size:17px; }
-    .bottom{ padding:24px 22px 30px; }
-    .caution{ grid-template-columns:1fr; gap:8px; padding:14px 0; }
-    .caution h3{ text-align:left; font-size:14px; }
-    .caution h3 .serif-en{ display:inline; margin-left:8px; font-size:13px; }
-    .caution ul{ grid-template-columns:1fr; gap:6px; }
-    .caution li{ font-size:13px; padding-left:12px; }
-    .caution li::before{ width:5px; height:5px; }
-    footer{ flex-direction:column; align-items:flex-start; gap:12px; margin-top:16px; }
-    .store{ font-size:18px; }
-    .note{ font-size:11px; }
-    .help{ font-size:14px; }
-    .help::before{ width:24px; margin-right:8px; }
+    html,body{ background:#efe3d4; }
+    .sheet{
+      width:100%; height:auto; margin:0; box-shadow:none; padding:26px 14px 28px;
+      background:#efe3d4 url("img/bg-stone.jpg") center top / 100% auto no-repeat;
+    }
+    .head,.figure,.steps,.mode-panel,.notes,.foot,.help{ position:relative; left:auto; right:auto; top:auto; }
+    .brand{ font-size:18px; gap:12px; }
+    .brand::before,.brand::after{ width:36px; }
+    .pill{ font-size:12px; padding:3px 16px; }
+    .pill .en{ font-size:13px; }
+    h1{ font-size:33px; margin-top:10px; }
+    .sub-title{ font-size:13px; }
+    .sub-title .en{ font-size:15px; }
+    .figure{ width:100%; max-width:380px; height:auto; aspect-ratio:100/132; margin:14px auto 0; border-radius:18px; background:radial-gradient(75% 70% at 50% 45%, rgba(255,251,246,.82), rgba(255,251,246,.35) 75%, rgba(255,251,246,0)); }
+    .steps{ gap:10px; margin-top:10px; }
+    .card{ height:auto; min-height:104px; grid-template-columns:78px 1fr; gap:14px; padding:12px 12px 12px 22px; border-radius:14px; }
+    .badge{ width:30px; height:30px; font-size:19px; left:8px; top:8px; }
+    .zoom{ width:78px; height:78px; border-width:3px; }
+    .card h2{ font-size:17px; }
+    .card .t-en{ font-size:14px; }
+    .card .t-cn{ font-size:12px; }
+    .card .where{ font-size:11px; }
+    .levels{ font-size:15px; padding:2px 12px; border-radius:6px; }
+    .levels small{ font-size:12px; }
+    .mode-panel{ height:auto; margin-top:16px; padding:16px 14px 12px; border-radius:16px; }
+    .mode-head{ flex-direction:column; align-items:flex-start; gap:10px; }
+    .mode-pill{ font-size:12px; padding:3px 16px; }
+    .mode-pill .en{ font-size:18px; }
+    .mode-head .msg{ padding-left:12px; }
+    .mode-head .msg b{ font-size:15px; }
+    .mode-head .msg span{ font-size:11.5px; }
+    .mode-head .msg .en{ font-size:13px; }
+    .modes{ grid-template-columns:1fr; gap:14px; margin-top:14px; }
+    .mode{ padding:0; }
+    .mode + .mode{ border-left:none; border-top:1px solid rgba(155,117,82,.35); padding-top:14px; }
+    .icon{ width:44px; height:44px; }
+    .icon svg{ width:26px; height:26px; }
+    .mode h3{ font-size:16px; }
+    .mode h3 .en{ font-size:19px; }
+    .mode .m-sub{ font-size:11.5px; }
+    .mode .m-sub .en{ font-size:13px; }
+    .mode hr{ margin:6px 30px; }
+    .mode .m-jp{ font-size:14px; }
+    .mode .m-en{ font-size:13px; }
+    .mode .m-cn{ font-size:11.5px; }
+    .mode-note{ font-size:11px; text-align:center; margin-top:10px; }
+    .notes{ height:auto; grid-template-columns:1fr; gap:0; margin-top:14px; padding:6px 12px; border-radius:16px; }
+    .note{ padding:10px 4px; gap:12px; }
+    .note + .note{ border-left:none; border-top:1px solid rgba(155,117,82,.35); }
+    .note .ic{ width:36px; height:36px; }
+    .note .ic svg{ width:20px; height:20px; }
+    .note b{ font-size:14px; }
+    .note span{ font-size:11.5px; }
+    .note .en{ font-size:13px; }
+    .foot{ margin-top:22px; gap:12px; }
+    .foot::before,.foot::after{ width:30px; }
+    .store{ font-size:19px; }
+    .store .jp{ font-size:17px; }
+    .help{ text-align:center; font-size:11px; margin-top:8px; }
   }
   @media print{
     html,body{ background:none; }
@@ -206,111 +248,164 @@
 <body>
 <main class="sheet">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-text">
-      <div class="eyebrow">How to use the Hair Dryer</div>
-      <h1><small>KINUJO</small>ドライヤーの<br>使い方</h1>
-      <p class="lead">パウダールームには、<br>KINUJOのヘアドライヤーをご用意しています。<br>ボタンひとつで、お好みの仕上がりに。</p>
-      <div class="model"><span class="en">KINUJO Hair Dryer</span><span class="bar"></span><span>KH301</span></div>
-    </div>
-    <div class="arch">
-      <img src="img/dryer-kh301.jpg" alt="KINUJO Hair Dryer KH301（ホワイト）">
-      <span class="ring"></span>
-    </div>
-  </section>
+  <!-- タイトル -->
+  <header class="head">
+    <div class="brand">KINUJO Hair Dryer</div>
+    <div class="pill">型番 <span class="en">KH301</span></div>
+    <h1>ドライヤーの使い方</h1>
+    <div class="sub-title"><span class="en">HOW TO USE</span> ／ <span class="cn">吹风机使用方法</span></div>
+  </header>
 
-  <!-- CONTROL -->
-  <section class="control">
-    <div class="photo">
-      <img src="img/control-panel.jpg" alt="操作部のアップ">
-      <svg viewBox="0 0 400 300" aria-hidden="true">
-        <circle cx="215" cy="96" r="38" fill="none" stroke="#a88a62" stroke-width="1.6" stroke-dasharray="4 4"/>
-        <line x1="253" y1="80" x2="318" y2="58" stroke="#a88a62" stroke-width="1.4"/>
-        <rect x="318" y="44" width="68" height="26" rx="13" fill="#fff" opacity=".92"/>
-        <text x="352" y="62" font-size="14" text-anchor="middle" fill="#a88a62">表示部</text>
-        <circle cx="184" cy="147" r="13" fill="none" stroke="#b7684a" stroke-width="2.4"/>
-        <line x1="178" y1="159" x2="120" y2="222" stroke="#b7684a" stroke-width="1.6"/>
-        <rect x="70" y="222" width="76" height="30" rx="15" fill="#b7684a"/>
-        <text x="108" y="242" font-size="15" text-anchor="middle" fill="#fff">温度</text>
-        <circle cx="221" cy="147" r="13" fill="none" stroke="#a88a62" stroke-width="2.4"/>
-        <line x1="221" y1="160" x2="214" y2="242" stroke="#a88a62" stroke-width="1.6"/>
-        <rect x="174" y="242" width="80" height="30" rx="15" fill="#a88a62"/>
-        <text x="214" y="262" font-size="15" text-anchor="middle" fill="#fff">MODE</text>
-        <circle cx="258" cy="147" r="13" fill="none" stroke="#5b8196" stroke-width="2.4"/>
-        <line x1="264" y1="159" x2="312" y2="222" stroke="#5b8196" stroke-width="1.6"/>
-        <rect x="282" y="222" width="76" height="30" rx="15" fill="#5b8196"/>
-        <text x="320" y="242" font-size="15" text-anchor="middle" fill="#fff">風量</text>
-      </svg>
-    </div>
-    <div>
-      <div class="sec-title"><span class="serif-en">Controls</span><span>ボタンのご案内</span></div>
-      <ul class="keys">
-        <li><span class="key k-pow">電源</span><span><b>持ち手の後ろ側</b>のスイッチ。上にスライドでON、下でOFF</span></li>
-        <li><span class="key k-temp">温度</span><span>押すたびに切り替え<br><span class="flow">低温 → 中温 → 高温</span></span></li>
-        <li><span class="key k-air">風量</span><span>押すたびに切り替え<br><span class="flow">弱風 → 中風 → 強風</span></span></li>
-        <li><span class="key k-mode">MODE</span><span>乾かし方（3種類）を切り替え</span></li>
-        <li><span class="key k-cold">冷風</span><span><b>持ち手の前側</b>のスイッチ。押している間だけ冷風</span></li>
-      </ul>
-    </div>
-  </section>
+  <!-- ドライヤー本体と各部の位置 -->
+  <figure class="figure" aria-label="ドライヤー本体とスイッチの位置">
+    <svg viewBox="0 0 100 132">
+      <image class="dryer" href="img/dryer-kh301-cut.png" x="4" y="12" width="90" height="119.9"/>
+      <!-- 操作ボタン -->
+      <circle cx="62.6" cy="29.3" r="4.2" fill="none" stroke="#fff" stroke-width=".5"/>
+      <circle cx="62.6" cy="29.3" r="4.2" fill="none" stroke="#7a573a" stroke-width=".3" stroke-dasharray="1 .8"/>
+      <line x1="62.6" y1="25" x2="62.6" y2="11.5" stroke="#7a573a" stroke-width=".3"/>
+      <circle cx="62.6" cy="11.5" r=".6" fill="#7a573a"/>
+      <text x="62.6" y="2.6" text-anchor="middle" class="lbl-jp" font-size="4.1">操作ボタン（上部）</text>
+      <text x="62.6" y="6.4" text-anchor="middle" class="lbl-en" font-size="3.1">Temp / MODE / Airflow</text>
+      <text x="62.6" y="9.6" text-anchor="middle" class="lbl-cn" font-size="2.5">温度 / 模式 / 风量</text>
+      <!-- 冷風ボタン -->
+      <circle cx="48.2" cy="50.5" r="3" fill="none" stroke="#fff" stroke-width=".5"/>
+      <circle cx="48.2" cy="50.5" r="3" fill="none" stroke="#5b8196" stroke-width=".3" stroke-dasharray="1 .8"/>
+      <polyline points="45.3,51.5 34,62 26,62" fill="none" stroke="#7a573a" stroke-width=".3"/>
+      <text x="2" y="61" class="lbl-jp" font-size="4.1">冷風ボタン</text>
+      <text x="2" y="64.9" class="lbl-en" font-size="3.1">Cool air button</text>
+      <text x="2" y="68.2" class="lbl-cn" font-size="2.5">冷风键（手柄前侧）</text>
+      <text x="2" y="71.7" class="lbl-jp" font-size="2.7" fill="#7a573a" style="fill:#7a573a;font-weight:600">持ち手の前側</text>
+      <!-- 電源スイッチ -->
+      <polyline points="63.4,68.5 69,80 75,80" fill="none" stroke="#7a573a" stroke-width=".3"/>
+      <circle cx="63.4" cy="68.5" r=".6" fill="#7a573a"/>
+      <text x="76" y="79.4" class="lbl-jp" font-size="4.1">電源</text>
+      <text x="76" y="84" class="lbl-jp" font-size="4.1">スイッチ</text>
+      <text x="76" y="87.8" class="lbl-en" font-size="3.1">Power switch</text>
+      <text x="76" y="91.1" class="lbl-cn" font-size="2.5">电源开关</text>
+      <text x="76" y="94.6" class="lbl-jp" font-size="2.7" style="fill:#7a573a;font-weight:600">持ち手の後ろ側</text>
+    </svg>
+  </figure>
 
-  <!-- STEPS -->
-  <section class="steps-wrap">
-    <div class="sec-title"><span class="serif-en">How to Use</span><span>使い方</span></div>
-    <ol class="steps">
-      <li class="step">
-        <span class="no">01</span>
-        <h2>電源を ON にする</h2>
-        <p>持ち手の電源スイッチを上にスライド。ONにした直後は<b>「高温・強風」</b>です。</p>
-      </li>
-      <li class="step">
-        <span class="no">02</span>
-        <h2>温度と風量をお好みに</h2>
-        <p>操作部の左右のボタンで調節。表示ランプが3段階で点きます。</p>
-      </li>
-      <li class="step wide">
-        <span class="no">03</span>
-        <h2>MODEボタンで、乾かし方もえらべます</h2>
-        <p>モード中は温度・風量が自動で設定されます（温度・風量ボタンを押すと解除）。</p>
-        <div class="modes">
-          <div class="mode"><strong>GLOSS</strong>仕上げのツヤ出しに</div>
-          <div class="mode"><strong>SCULP</strong>低温のやさしい風で頭皮をケア</div>
-          <div class="mode"><strong>SWING</strong>温風と冷風を自動で切り替え</div>
-        </div>
-      </li>
-      <li class="step cool">
-        <span class="no">04</span>
-        <h2>仕上げは冷風で</h2>
-        <p>温風で整えたあと、冷風スイッチを<b>押している間だけ</b>冷風に。まとまりが長持ちします。</p>
-      </li>
-      <li class="step">
-        <span class="no">05</span>
-        <h2>使い終わったら OFF</h2>
-        <p>電源スイッチを下にスライド。元の位置へお戻しください。</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- CAUTION / FOOTER -->
-  <section class="bottom">
-    <div class="caution">
-      <h3>ご注意<span class="serif-en">Caution</span></h3>
-      <ul>
-        <li>使用中・使用直後は吹出口やノズルのまわりが熱くなります。触れないでください。</li>
-        <li>髪を吸込口（後ろ側）に近づけないでください。</li>
-        <li>電源コードを本体に巻きつけないでください。</li>
-        <li>先端のノズルはマグネット式です。落とさないようご注意ください。</li>
-      </ul>
-    </div>
-    <footer>
-      <div>
-        <div class="store">RAKU SPA 1010 神田</div>
-        <div class="note">※メーカー取扱説明書をもとに作成しています。</div>
+  <!-- 手順 -->
+  <ol class="steps">
+    <li class="card">
+      <span class="badge">1</span>
+      <div class="zoom" aria-label="電源スイッチのイラスト">
+        <svg viewBox="0 0 40 40" style="width:100%;height:100%;display:block">
+          <defs><linearGradient id="hd" x1="0" x2="1"><stop offset="0" stop-color="#d9d0bd"/><stop offset=".35" stop-color="#f3eee2"/><stop offset="1" stop-color="#cfc5b1"/></linearGradient>
+          <linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#3b3632"/><stop offset=".5" stop-color="#6b645d"/><stop offset="1" stop-color="#2e2a27"/></linearGradient></defs>
+          <rect width="40" height="40" fill="#efe8dc"/>
+          <rect x="11" y="-2" width="17" height="44" rx="3" fill="url(#hd)"/>
+          <rect x="24.5" y="13" width="3.6" height="14" rx="1.6" fill="url(#sl)"/>
+          <rect x="25.2" y="14.2" width="2.2" height="5" rx="1" fill="#9a928a"/>
+          <path d="M33 26V14M30.3 16.8 33 14l2.7 2.8" fill="none" stroke="#7a573a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="33" y="30.5" text-anchor="middle" font-size="3.2" font-family="Cormorant Garamond" font-weight="700" fill="#7a573a">ON</text>
+        </svg>
       </div>
-      <div class="help">ご不明な点はスタッフまでお声がけください</div>
-    </footer>
+      <div>
+        <h2>電源を上にスライド</h2>
+        <div class="t-en">Slide the switch up to turn ON.</div>
+        <div class="t-cn">向上滑动开关开启电源。</div>
+        <div class="where">持ち手の後ろ側。ON直後は高温・強風</div>
+      </div>
+    </li>
+    <li class="card">
+      <span class="badge">2</span>
+      <div class="zoom"><img src="img/zoom-buttons.jpg" alt="操作ボタンのアップ（左が温度）"></div>
+      <div>
+        <h2>温度調節 <span style="font-size:9pt;font-weight:600;color:var(--sub)">左ボタン</span></h2>
+        <div class="t-en">Temperature ／ <span class="cn">温度调节</span></div>
+        <div class="levels">低 / 中 / 高</div><small class="lv-en">Low / Mid / High</small>
+      </div>
+    </li>
+    <li class="card">
+      <span class="badge">3</span>
+      <div class="zoom"><img src="img/zoom-buttons.jpg" alt="操作ボタンのアップ（右が風量）"></div>
+      <div>
+        <h2>風量調節 <span style="font-size:9pt;font-weight:600;color:var(--sub)">右ボタン</span></h2>
+        <div class="t-en">Airflow ／ <span class="cn">风量调节</span></div>
+        <div class="levels">弱 / 中 / 強</div><small class="lv-en">Low / Mid / High</small>
+      </div>
+    </li>
+    <li class="card">
+      <span class="badge">4</span>
+      <div class="zoom"><img src="img/zoom-cool.jpg" alt="冷風ボタンのアップ"></div>
+      <div>
+        <h2>冷風ボタンを<br>押している間は冷風</h2>
+        <div class="t-en">Hold the button for cool air.</div>
+        <div class="t-cn">按住冷风键时吹出冷风。</div>
+      </div>
+    </li>
+  </ol>
+
+  <!-- MODE -->
+  <section class="mode-panel">
+    <div class="mode-head">
+      <div class="mode-pill"><span class="en">MODE</span>（中央ボタン）</div>
+      <div class="msg">
+        <b>3つのモードで、仕上がりやケアを選べます。</b>
+        <span><span class="en">Choose from 3 drying modes.</span> ／ <span class="cn">三种模式可选。</span></span>
+      </div>
+    </div>
+    <div class="modes">
+      <div class="mode">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M10 2.5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/><path d="M18.5 13c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5z"/></svg>
+        </div>
+        <h3><span class="en">GLOSS</span>艶出し</h3>
+        <div class="m-sub"><span class="en">Shine</span> ／ <span class="cn">亮泽</span></div>
+        <hr>
+        <p class="m-jp">髪にうるおいとツヤを与え、<br>毛先までまとまる髪に。</p>
+        <p class="m-en">Shine &amp; smooth, sleek ends.</p>
+        <p class="m-cn">赋予秀发润泽光彩，发梢柔顺服帖。</p>
+      </div>
+      <div class="mode">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 17c3-1.6 6-1.6 9 0s6 1.6 9 0"/><path d="M12 15.5V8c0-2 1.2-3.5 3-4"/><circle cx="12" cy="8" r=".2"/><path d="M5 20.5h14"/></svg>
+        </div>
+        <h3><span class="en">SCULP</span>頭皮ケア</h3>
+        <div class="m-sub"><span class="en">Scalp care</span> ／ <span class="cn">头皮护理</span></div>
+        <hr>
+        <p class="m-jp">低温のやさしい風で、<br>髪と頭皮をケアします。</p>
+        <p class="m-en">Gentle low heat for hair &amp; scalp.</p>
+        <p class="m-cn">低温柔风，呵护头发与头皮。</p>
+      </div>
+      <div class="mode">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 9A8 8 0 0 0 5 7.5"/><path d="M5 3.5v4h4"/><path d="M4.5 15A8 8 0 0 0 19 16.5"/><path d="M19 20.5v-4h-4"/></svg>
+        </div>
+        <h3><span class="en">SWING</span>温冷自動切替</h3>
+        <div class="m-sub"><span class="en">Hot &amp; cool</span> ／ <span class="cn">冷热风自动切换</span></div>
+        <hr>
+        <p class="m-jp">温風と冷風を自動で切り替え、<br>髪を熱ダメージから守ります。</p>
+        <p class="m-en">Auto hot/cool to reduce heat damage.</p>
+        <p class="m-cn">自动切换冷热风，减少热损伤。</p>
+      </div>
+    </div>
+    <p class="mode-note">※モード中は温度・風量が自動で設定されます。温度・風量ボタンを押すとモードは解除されます。</p>
   </section>
+
+  <!-- 注意 -->
+  <section class="notes">
+    <div class="note">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7a573a" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.8 6.5a8 8 0 1 0 10.4 0"/></svg></div>
+      <div><b>使用後は電源をOFFに</b><span><span class="en">Switch off after use.</span><span class="cn">使用后请关闭电源。</span></span></div>
+    </div>
+    <div class="note">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7a573a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 4 5 6.8 5 9.5a5 5 0 0 1-10 0c0-2.7 2-5.5 5-9.5z"/><path d="M4 4l16 16"/></svg></div>
+      <div><b>濡れた手で使用しない</b><span><span class="en">Do not use with wet hands.</span><span class="cn">请勿用湿手操作。</span></span></div>
+    </div>
+    <div class="note">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7a573a" stroke-width="1.8" stroke-linecap="round"><path d="M8 20c-2-2.5 2-4.5 0-7s0-5 2-7"/><path d="M13 20c-2-2.5 2-4.5 0-7s0-5 2-7"/><path d="M18 20c-2-2.5 2-4.5 0-7"/></svg></div>
+      <div><b>吹出口付近は熱くなります</b><span><span class="en">The nozzle gets hot. Do not touch.</span><span class="cn">出风口附近较热，请勿触摸。</span></span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot"><div class="store">RAKU SPA 1010 <span class="jp">神田</span></div></div>
+    <div class="help">ご不明な点はスタッフまで<br><span class="en">Please ask our staff.</span></div>
+  </footer>
 
 </main>
 </body>
