@@ -15,7 +15,7 @@ Codex は `AGENTS.md`、Claude Code は `CLAUDE.md`（このファイルを参�
 | `odawarajo-cc/` | 小田原城カントリー倶楽部 攻略ガイド・3D シミュレーター・コース管理 xlsx |
 | `tokyo-skytree/` | 東京スカイツリー関連ページ（`data/`, `docs/`, `tools/` あり） |
 | `mont-saint-michel/` | モン・サン・ミシェル ゲーム |
-| `rakuspa-dryer-pop/` | RAKU SPA 1010 神田 ドライヤー（KINUJO KH301）使い方案内POP（A4、HTML / PDF / PNG、日英中3か国語。`img/` に公式商品画像と背景） |
+| `rakuspa-dryer-pop/` | RAKU SPA 1010 神田 ドライヤー（KINUJO KH301）使い方案内POP（A4、HTML / PDF / PNG、日英中3か国語。`img/` に公式商品画像・背景、陰影合成は `dryer-kh301-lit.png`） |
 | `green-horizon-app/` | ゴルフゲームの公開版（Webアプリ・コース販売）。Cloudflare Pages + D1 + Stripe。`build.py` で `odawarajo-cc/fpv-sim.html` から生成 |
 
 ## 作業ルール
