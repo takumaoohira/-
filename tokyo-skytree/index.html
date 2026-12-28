@@ -119,6 +119,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #actBtn{bottom:calc(166px + env(safe-area-inset-bottom,0px))}
 #runBtn[aria-pressed="true"]{background:rgba(143,211,255,.3)}
 
+#lost,#busy{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#0a1020;color:#fff;font:500 15px/1.8 var(--body);text-align:center}#busy[hidden]{display:none}#busy i{display:block;width:220px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}#busy b{display:block;height:100%;width:0;background:#8fd3ff}#lost p{margin:0}#lost button{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#8fd3ff;color:#0a1020;font:700 15px var(--body);cursor:pointer}
 #start{position:fixed;inset:0;display:grid;place-items:center;padding:24px var(--gut);background:linear-gradient(180deg,rgba(6,10,20,.1) 0%,rgba(6,10,20,.5) 50%,rgba(6,10,20,.9) 100%);overflow:auto}
 #startCard{width:min(600px,100%);display:grid;gap:12px;text-align:left;align-self:end;margin-bottom:5vh}
 #startCard .en{font:600 clamp(13px,2vw,15px) var(--body);letter-spacing:.32em;color:var(--acc)}
@@ -216,6 +217,7 @@ body.photo #tl,body.photo #mapBox,body.photo #dock,body.photo #keys,body.photo #
 <button id="actBtn" class="plate tbtn" hidden>乗る</button>
 <button id="runBtn" class="plate tbtn" aria-pressed="false" hidden>走る</button>
 
+<div id="busy" hidden role="status"><span>館内を準備しています…</span><i><b></b></i></div>
 <div id="start">
   <div id="startCard">
     <div class="en">TOKYO SKYTREE · SOLAMACHI</div>
@@ -372,7 +374,12 @@ const dirName=b=>['北','北東','東','南東','南','南西','西','北西'][M
 
 /* ---------- renderer ---------- */
 const canvas=$('c');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,logarithmicDepthBuffer:true});
+const store={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}};
+const LITE=matchMedia('(pointer:coarse)').matches||(navigator.deviceMemory||8)<=4;   // スマホ・タブレットなど、使えるメモリが少ない端末
+const CRASHED=store.get('skytree_entering')==='1';store.set('skytree_entering',null);   // 前回、館内の準備中にページが落ちた
+if(CRASHED)store.set('skytree_quality','low');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:store.get('skytree_quality')==='low',logarithmicDepthBuffer:true});   // 標準・高画質は後処理側で輪郭をならすので、画面側では二重に持たない
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();const d=document.createElement('div');d.id='lost';d.innerHTML='<p>この端末では描画に必要なメモリが足りなくなり、画面が止まりました。</p><button>軽量画質で開き直す</button>';d.querySelector('button').onclick=()=>{store.set('skytree_quality','low');location.reload();};document.body.append(d);});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 renderer.outputEncoding=THREE.sRGBEncoding;
 const POST_ON=(()=>{let q='standard';try{q=localStorage.getItem('skytree_quality')||q;}catch(e){}return q!=='low'&&renderer.capabilities.isWebGL2;})();   // 軽量画質では後処理を省く
@@ -672,12 +679,13 @@ totalEmissiveRadiance=emissive*rc*rL*rLit*glassM*2.2;`);};m.needsUpdate=true;};
   addInterior(MAT.res,3,3,4);addInterior(MAT.com,3.5,3.5,5);addInterior(MAT.cw,4,4,7);addInterior(MAT.sola,4,5.5,8);
   if(T.f_cw&&T.f_cw.c)for(const k of ['c','n','r'])if(T.f_cw[k])T.f_cw[k].repeat.set(1/16,1/16);
 })();
-renderer.setPixelRatio(Math.min(devicePixelRatio,QP.pr));sun.shadow.mapSize.set(QP.shadow,QP.shadow);
+if(LITE)QP.pr=Math.min(QP.pr,1.25);renderer.setPixelRatio(Math.min(devicePixelRatio,QP.pr));sun.shadow.mapSize.set(QP.shadow,QP.shadow);
 const b64i16=t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Int16Array(u.buffer);};
 const WD=await (async()=>{const b='data/';const [w,bl,fa,l2,tw,xw]=await Promise.all([fetch(b+'world.json').then(r=>r.json()),fetch(b+'bldg.b64.txt').then(r=>r.text()),fetch(b+'far.b64.txt').then(r=>r.text()),fetch(b+'l2.b64.txt').then(r=>r.text()),fetch(b+'town.json').then(r=>r.json()),fetch(b+'xway.json').then(r=>r.json()).catch(()=>[])]);return {w,b:b64i16(bl),f:b64i16(fa),l2:b64i16(l2),town:tw,xway:xw};})();
 const W=WD.w;
 const texLoader=new THREE.TextureLoader();
-const loadTex=u=>new Promise((res,rej)=>texLoader.load(u,t=>{t.encoding=THREE.sRGBEncoding;t.flipY=false;t.anisotropy=ANISO;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;res(t);},undefined,rej));
+const fitTex=(t,max)=>{const i=t.image,k=max/Math.max(i.width,i.height);if(!LITE||k>=1)return t;const [c,g]=cv(Math.round(i.width*k),Math.round(i.height*k));g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);t.image=c;return t;};
+const loadTex=u=>new Promise((res,rej)=>texLoader.load(u,t=>{fitTex(t,2048);t.encoding=THREE.sRGBEncoding;t.flipY=false;t.anisotropy=ANISO;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;res(t);},undefined,rej));
 goBtn.textContent='航空写真を読み込み中…';
 const [A18,A16,A14,A18W]=await Promise.all(['data/aerial18.jpg','data/aerial16.jpg','data/aerial14.jpg','data/aerial18w.jpg'].map(loadTex));
 
@@ -2322,8 +2330,8 @@ const RAIN=(()=>{const n=QUALITY==='low'?1200:3200,p=new Float32Array(n*6),s=new
 const M0=-400,MX=130,MH=5,MLV=5,mallScene=new THREE.Scene();
 const inMallName=f=>typeof f==='string'&&f.startsWith('mall');
 const mallLevel=y=>clamp(Math.floor((y-M0+1.2)/MH),0,MLV-1);
-const mallU={uMI:{value:0},tRf:{value:null},uRM:{value:new THREE.Matrix4()},uRY:{value:-1e6},uTimeM:U.time};
-const MALLT=await (async()=>{const L=new THREE.TextureLoader(),ld=(f,srgb,rep=true)=>new Promise(r=>L.load('data/mall/'+f,t=>{if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANISO;if(srgb)t.encoding=THREE.sRGBEncoding;r(t);},undefined,()=>r(null)));
+const mallU={uMI:{value:0},tRf:{value:null},uRM:{value:new THREE.Matrix4()},uRY:{value:-1e6},uCY:{value:-1e9},uTimeM:U.time};
+const MALLT=await (async()=>{const L=new THREE.TextureLoader(),ld=(f,srgb,rep=true)=>new Promise(r=>L.load('data/mall/'+f,t=>{fitTex(t,f[0]==='m'?256:512);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANISO;if(srgb)t.encoding=THREE.sRGBEncoding;r(t);},undefined,()=>r(null)));
   goBtn.textContent='館内の素材を読み込み中…';
   const names=['terrazzo_tiles','marble_01','oak_veneer_01','american_walnut_veneer','wood_floor','laminate_floor_02','plank_flooring_04','beige_wall_001','long_white_tiles','granite_tile','denim_fabric','brown_leather','japanese_stone_wall','quatrefoil_jacquard_fabric'];
   const T={},nm=QUALITY!=='low';
@@ -2353,8 +2361,8 @@ function mallLit(m,extra){if(!m||m.userData.ml)return m;m.userData.ml=true;const
   m.onBeforeCompile=sh=>{if(own)prev(sh);Object.assign(sh.uniforms,mallU);if(extra&&extra.u)Object.assign(sh.uniforms,extra.u);
     sh.vertexShader='varying vec3 vMW;\n'+((extra&&extra.vp)||'')+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+((extra&&extra.v)||'')).replace('#include <project_vertex>','#include <project_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvMW=(modelMatrix*wq).xyz;}');
     if(extra&&extra.uv)sh.vertexShader=sh.vertexShader.replace('#include <uv_vertex>',extra.uv);
-    let f='varying vec3 vMW;uniform float uMI;uniform sampler2D tRf;uniform mat4 uRM;uniform float uRY,uTimeM;\n'+((extra&&extra.fp)||'')+sh.fragmentShader;
-    f=f.replace('#include <lights_fragment_begin>','#include <lights_fragment_begin>\n'+MALL_LIT).replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n'+MALL_AMB+((extra&&extra.f)||''));sh.fragmentShader=f;};
+    let f='varying vec3 vMW;uniform float uMI;uniform sampler2D tRf;uniform mat4 uRM;uniform float uRY,uCY,uTimeM;\n'+((extra&&extra.fp)||'')+sh.fragmentShader;
+    f=f.replace('#include <clipping_planes_fragment>','if(vMW.y<uCY)discard;\n#include <clipping_planes_fragment>').replace('#include <lights_fragment_begin>','#include <lights_fragment_begin>\n'+MALL_LIT).replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n'+MALL_AMB+((extra&&extra.f)||''));sh.fragmentShader=f;};
   m.needsUpdate=true;return m;}
 const FLOOR_REFL={key:'refl',f:`
  if(uMI>.5&&uRY>-1e5&&abs(vMW.y-uRY)<.12){vec4 rq=uRM*vec4(vMW,1.);vec2 ru=rq.xy/rq.w+(normal.xy-normalize(vNormal).xy)*.03;float ro=roughnessFactor;
@@ -2692,22 +2700,37 @@ const MPEDS=[];{const mkp=(p,o)=>{const q=Object.assign({},PEDS[(RM()*PEDS.lengt
 /* ----- 状態の切り替え・映り込み・間接光 ----- */
 const MALL={on:false,lv:-1,env:[],t:0,sh:0};
 const mRef=new THREE.WebGLRenderTarget(512,512,{type:THREE.HalfFloatType,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true});mallU.tRf.value=mRef.texture;
-const mClip=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+let mBlk=null;const mallBlack=()=>(mBlk=mBlk||pmrem.fromScene(new THREE.Scene())).texture;   // 真っ暗な環境。最初の写し取りでも同じシェーダーを使うため
 function mallBake(l){ // その階の通路から周囲を写し取り、間接光と反射に使う（2回繰り返して照り返しを加える）
   if(MALL.env[l]){mallScene.environment=MALL.env[l].texture;return;}
   const rt=new THREE.WebGLCubeRenderTarget(QUALITY==='low'?64:128,{type:THREE.HalfFloatType}),cc=new THREE.CubeCamera(.1,60000,rt);cc.position.set(MX-1,LY(l)+2.1,6);mallScene.add(cc);const tm=renderer.toneMapping;renderer.toneMapping=THREE.NoToneMapping;mallU.uRY.value=-1e6;instUpdate(l,true);const vis=mGroups.map(q=>q.g.visible);for(const q of mGroups)q.g.visible=q.l<0||q.l===l||!q.det&&Math.abs(q.l-l)<2;
-  for(let k=0;k<2;k++){cc.update(renderer,mallScene);const e=pmrem.fromCubemap(rt.texture);if(MALL.env[l])MALL.env[l].dispose();MALL.env[l]=e;mallScene.environment=e.texture;}
+  mallScene.environment=mallBlack();for(let k=0;k<(LITE?1:2);k++){cc.update(renderer,mallScene);const e=pmrem.fromCubemap(rt.texture);if(MALL.env[l])MALL.env[l].dispose();MALL.env[l]=e;mallScene.environment=e.texture;}
   mallScene.remove(cc);rt.dispose();renderer.toneMapping=tm;renderer.setRenderTarget(null);mGroups.forEach((q,i)=>q.g.visible=vis[i]);}
 function mallEnter(on){if(MALL.on===on)return;MALL.on=on;mallU.uMI.value=on?1:0;for(const S of [PM,PFAR])for(const k in S)(on?mallScene:scene).add(S[k]);if(CROWD)for(const c of CROWD.C){mallLit(c.mat,{key:'crowd'});for(const l of c.lod)(on?mallScene:scene).add(l.m);}MALL.lv=-1;MALL.sh=0;if(on)for(const m of [fabric,skinM,hairM,shoeM,bagM,farFab,farSkin])mallLit(m);
   if(POST){POST.uR.value=on?.55:1.1;}resize();}
+// 街と館内は同時に見えないので、出入りのときに見えなくなった側の画像・形状をGPUから降ろす（元データは残るので、戻れば自動で載せ直される）
+const sceneRes=sc=>{const T=new Set(),G=new Set();sc.traverse(o=>{if(o.geometry)G.add(o.geometry);for(const m of [].concat(o.material||[])){for(const k in m){const t=m[k];if(t&&t.isTexture&&!t.isDataTexture&&t.image&&(t.image instanceof HTMLImageElement||t.image instanceof HTMLCanvasElement))T.add(t);}}});return {T,G};};
+function freeOther(on){const a=sceneRes(on?scene:mallScene),b=sceneRes(on?mallScene:scene);for(const t of a.T)if(!b.T.has(t))t.dispose();if(on)for(const t of [A18,A16,A14,A18W])t.dispose();if(LITE)for(const g of a.G)if(!b.G.has(g))g.dispose();
+  const L=on?sun:mSun;if(L.shadow.map){L.shadow.map.dispose();L.shadow.map=null;}}
+const nextFrame=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r();}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,120);});
+let warmed=false;
+async function mallWarm(prog){ // 材質を少しずつ描いて、シェーダー作りと画像の転送を1コマに集中させない
+  if(warmed)return;const seen=new Set(),L=[],keep=[],lv=mallLevel(P.y);instUpdate(lv,true);mallScene.environment=mallBlack();mallScene.traverse(o=>{if(!o.isMesh&&!o.isPoints&&!o.isLine)return;keep.push([o,o.visible,o.frustumCulled]);const k=[].concat(o.material).map(m=>m.uuid).join()+(o.isInstancedMesh?'i'+!!o.instanceColor:'');if(!seen.has(k)&&!(o.isInstancedMesh&&!o.count)){seen.add(k);L.push(o);}o.visible=false;});
+  const gv=mGroups.map(q=>q.g.visible);for(const q of mGroups)q.g.visible=true;const rt=new THREE.WebGLRenderTarget(8,8,{type:POST?THREE.HalfFloatType:THREE.UnsignedByteType});if(!POST)rt.texture.encoding=THREE.sRGBEncoding;
+  try{for(let i=0;i<L.length;){const t=performance.now();do{const o=L[i++];o.visible=true;o.frustumCulled=false;renderer.setRenderTarget(rt);renderer.render(mallScene,camera);o.visible=false;}while(i<L.length&&performance.now()-t<24);renderer.setRenderTarget(null);prog(i/L.length);await nextFrame();}warmed=true;}
+  finally{renderer.setRenderTarget(null);rt.dispose();for(const [o,v,f] of keep){o.visible=v;o.frustumCulled=f;}mGroups.forEach((q,i)=>q.g.visible=gv[i]);instS.l=-1;}}
+async function mallSwitch(on){const B=$('busy'),bar=B.querySelector('b');B.querySelector('span').textContent=on?'館内を準備しています…':'街を準備しています…';bar.style.width='4%';B.hidden=false;await nextFrame();await nextFrame();
+  try{if(on)store.set('skytree_entering','1');mallEnter(on);freeOther(on);await nextFrame();if(on)await mallWarm(k=>bar.style.width=(4+92*k)+'%');}catch(e){console.error(e);toast('館内の準備でエラーが起きました。「設定」で画質を「軽量」にして、もう一度お試しください。',8);}
+  if(on)setTimeout(()=>store.set('skytree_entering',null),4000);B.hidden=true;last=performance.now();requestAnimationFrame(tick);}
+addEventListener('pagehide',()=>store.set('skytree_entering',null));   // 自分で閉じたときは「落ちた」と数えない
 function mallCull(){const l=MALL.lv;instUpdate(l);const fx=Math.sin(P.yaw),R=QUALITY==='high'?1:QUALITY==='low'?0:1;for(const q of mGroups){if(q.l<0)continue;let v=!q.det||Math.abs(q.l-l)<=R;if(v&&q.half!=null){const edge=q.half?MX+45:MX-45;   // 視線と反対側の半分は描かない
       const inside=q.half?P.x>MX-1.5:P.x<MX+1.5;if(!inside&&(q.half?1:-1)*fx<-.72)v=false;if(Math.abs(q.l-l)===1&&Math.abs(P.z)>8.6)v=false;}
     if(!q.det&&QUALITY==='low'&&Math.abs(q.l-l)>2)v=false;q.g.visible=v;}}
 function mallReflect(){const l=MALL.lv,py=LY(l);if(QUALITY==='low'||camY-py>4||camY<py-.6||POST==null){mallU.uRY.value=-1e6;return;}const cp=camera.position;
   mirrorCam.position.set(cp.x,2*py-cp.y,cp.z);_rv.set(0,0,-1).applyQuaternion(camera.quaternion).add(cp);_rt.set(_rv.x,2*py-_rv.y,_rv.z);_ru.set(0,1,0).applyQuaternion(camera.quaternion);mirrorCam.up.set(_ru.x,-_ru.y,_ru.z);mirrorCam.lookAt(_rt);mirrorCam.fov=camera.fov;mirrorCam.aspect=camera.aspect;mirrorCam.near=camera.near;mirrorCam.far=camera.far;mirrorCam.updateProjectionMatrix();mirrorCam.updateMatrixWorld();mirrorCam.matrixWorldInverse.copy(mirrorCam.matrixWorld).invert();
-  mallU.uRM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse);mallU.uRY.value=-1e6;mClip.constant=-(py+.015);
+  mallU.uRM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse);mallU.uRY.value=-1e6;mallU.uCY.value=py+.015;
   const vis=mGroups.map(q=>q.g.visible);for(const q of mGroups)if(q.l>=0&&q.l!==l&&(q.det||q.l<l))q.g.visible=false;mallU.tRf.value=null;
-  renderer.setRenderTarget(mRef);renderer.clippingPlanes=[mClip];renderer.clear();renderer.render(mallScene,mirrorCam);renderer.clippingPlanes=[];renderer.setRenderTarget(null);mGroups.forEach((q,i)=>q.g.visible=vis[i]);mallU.tRf.value=mRef.texture;mallU.uRY.value=py;}
+  renderer.setRenderTarget(mRef);renderer.clear();renderer.render(mallScene,mirrorCam);renderer.setRenderTarget(null);mallU.uCY.value=-1e9;mGroups.forEach((q,i)=>q.g.visible=vis[i]);mallU.tRf.value=mRef.texture;mallU.uRY.value=py;}
 function mallTick(dt){MALL.t+=dt;escM.upd(MALL.t);const l=mallLevel(P.y);if(l!==MALL.lv){MALL.lv=l;mallBake(l);}
   mallScene.userData.sky.position.copy(camera.position);const d=skyU.uSun.value;mSun.position.set(MX,M0+12,0).addScaledVector(d,70);mSun.target.position.set(MX,M0+12,0);mSun.target.updateMatrixWorld();mSun.intensity=d.y>.05?sun.intensity*.8:0;mSun.color.copy(sun.color);
   mallCull();if((MALL.sh-=dt)<=0){MALL.sh=1;renderer.shadowMap.needsUpdate=mSun.castShadow&&mSun.intensity>0;}
@@ -2810,7 +2833,7 @@ function tick(now){const dt=Math.min(0.05,(now-last)/1000);last=now;frame++;U.ti
   }
   if(ELV){ELV.t+=dt;const k=clamp(ELV.t/ELV.dur,0,1),e=k*k*(3-2*k);$('elevAlt').textContent=altText(lerp(ELV.y0,ELV.y1,e));if(k>=1)finishLink();}
   if(!FLY.on){camY+=(P.y-camY)*Math.min(1,dt*12);if(Math.abs(P.y-camY)>6)camY=P.y;}
-  mallEnter(inMallName(P.fname));camera.position.set(P.x,camY+P.eye+Math.sin(bob)*0.03,P.z);
+  {const on=inMallName(P.fname);if(on!==MALL.on){mallSwitch(on);return;}}camera.position.set(P.x,camY+P.eye+Math.sin(bob)*0.03,P.z);
   if(!started){P.yaw=330*DEG+Math.sin(now/1000*0.08)*0.1;}
   camera.rotation.set(P.pitch,-P.yaw,0);sky.position.copy(camera.position);
   envT-=dt;if(envT<=0){applyEnv();envT=1;}
@@ -2845,7 +2868,7 @@ go.addEventListener('click',()=>{started=true;$('start').hidden=true;P.pitch=0.1
 $('goMall').addEventListener('click',()=>{go.click();const n=NODES.m1_door;teleport(n.x,n.y,n.z,270,0);P.pitch=0.04;toast('ソラマチ館内 1F から出発します。エレベーターとエスカレーターで 5F まで上がれます。',5);});
 const fontsReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load(`700 40px "Zen Kaku Gothic New"`,'押上駅'),document.fonts.load(`500 20px "Zen Kaku Gothic New"`,'押上駅')]),new Promise(r=>setTimeout(r,3500))]):Promise.resolve();
 function boot(data){
-  fontsReady.catch(()=>{}).then(()=>{buildSigns();PF.loadMs=performance.now()-T0;go.disabled=false;go.textContent='街から始める';$('goMall').hidden=false;qRender();
+  fontsReady.catch(()=>{}).then(()=>{buildSigns();PF.loadMs=performance.now()-T0;go.disabled=false;go.textContent='街から始める';$('goMall').hidden=false;qRender();if(CRASHED)toast('前回、館内の準備中に画面が落ちたため、画質を「軽量」にしました。「設定」で戻せます。',9);
     if(data&&data.P){Object.assign(P,data.P);camY=P.y;timeH=data.timeH??timeH;timeIn.value=timeH;$('timeOut').textContent=fmtT(timeH);if(data.started){started=true;$('start').hidden=true;}applyEnv();}
     requestAnimationFrame(t=>{last=t;tick(t);});});}
 const hot=window.claude&&window.claude.hot;
