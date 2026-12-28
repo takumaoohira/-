@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;900&family=Noto+Serif+JP:wght@600;900&family=Anton&family=RocknRoll+One&display=block">
+<style>*{box-sizing:border-box;margin:0}body{width:2048px;height:2048px;position:relative;background:#000;color:#fff}div{position:absolute;overflow:hidden;background-size:cover;background-position:center}p{position:absolute;white-space:nowrap;line-height:1.15}.a{font-family:Anton}.s{font-family:'Noto Serif JP';font-weight:900}.n{font-family:'Noto Sans JP';font-weight:900}.d{font-family:'Dela Gothic One'}.r{font-family:'RocknRoll One'}</style><body><script>
+const L=(n,x,y,h)=>`<div style="left:${x}px;top:${y}px;width:1024px;height:512px;background-image:url(../ads/${n}.png)">${h}</div>`,P=(n,x,y,h)=>`<div style="left:${x}px;top:${y}px;width:512px;height:1024px;background-image:url(../ads/${n}.png)">${h}</div>`;
+const t=(c,l,y,s,x,o='')=>`<p class=${c} style="left:${l}px;top:${y}px;font-size:${s}px;${o}">${x}</p>`;
+document.body.innerHTML=
+L('cake',0,0,t('r',50,80,72,'ごほうびは、')+t('r',50,170,72,'いちごで。')+t('n',54,300,30,'洋菓子 MIYAMA　冬のショートケーキ'))+
+L('watch',1024,0,t('a',50,120,130,'NOKTA 7')+t('n',54,290,38,'夜を、測る。'))+
+L('game',0,512,t('d',520,120,76,'次の一手は、')+t('d',520,215,76,'反射神経。')+t('a',524,340,52,'PIXELRUSH 5','color:#5ff0ff'))+
+L('bread',1024,512,t('s',50,110,70,'焼きたて、')+t('s',50,200,70,'七時十五分。')+t('n',54,330,30,'駅前ベーカリー こむぎ堂'))+
+L('coat',0,1024,t('a',50,110,150,'WINTER')+t('a',50,270,60,'COAT COLLECTION')+t('n',54,370,30,'MODE STREET 渋谷'))+
+L('band',1024,1024,t('a',40,360,110,'NEON FOUR','text-shadow:0 0 24px #000')+t('n',620,400,34,'1st ALBUM「交差点」','text-shadow:0 0 14px #000'))+
+P('soda',0,1536,t('a',28,24,92,'LIME UP')+t('n',32,452,26,'一瞬で、すっぱい。')).replace('height:1024px','height:512px;background-position:50% 45%')+
+P('fashion',512,1536,t('s',26,30,46,'働く日も、')+t('s',26,92,46,'わたしの色。')).replace('height:1024px','height:512px;background-position:50% 20%')+
+L('camera',1024,1536,t('s',540,130,74,'街を、')+t('s',540,225,74,'一枚に。')+t('a',544,350,46,'MINAMI CAMERA','color:#111'));
+</script>
