@@ -15,6 +15,7 @@ Codex は `AGENTS.md`、Claude Code は `CLAUDE.md`（このファイルを参�
 | `odawarajo-cc/` | 小田原城カントリー倶楽部 攻略ガイド・3D シミュレーター・コース管理 xlsx |
 | `tokyo-skytree/` | 東京スカイツリー関連ページ（`data/`, `docs/`, `tools/` あり） |
 | `mont-saint-michel/` | モン・サン・ミシェル ゲーム |
+| `shibuya-crossing/` | 渋谷スクランブル交差点を歩いて探検する3Dゲーム。`index.html` は `tools/build.py` で生成（直接編集しない） |
 | `green-horizon-app/` | ゴルフゲームの公開版（Webアプリ・コース販売）。Cloudflare Pages + D1 + Stripe。`build.py` で `odawarajo-cc/fpv-sim.html` から生成 |
 
 ## 作業ルール
