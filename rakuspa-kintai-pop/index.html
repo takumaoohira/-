@@ -6,23 +6,23 @@
 <title>手書き勤怠表に記入してください｜RAKU SPA 1010 神田</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 0; }
+  @page { size: A4 landscape; margin: 0; }
   :root { --u: 1mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #fff; color: #000; font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; font-weight: 700; }
   .sheet {
-    width: calc(210 * var(--u)); height: calc(297 * var(--u)); margin: 0 auto; overflow: hidden;
+    width: calc(297 * var(--u)); height: calc(210 * var(--u)); margin: 0 auto; overflow: hidden;
     display: flex; flex-direction: column; justify-content: center; text-align: center; white-space: nowrap;
   }
-  p { font-size: calc(13 * var(--u)); line-height: 1.5; }
-  h1 { font-size: calc(26 * var(--u)); line-height: 1.4; margin-top: calc(22 * var(--u)); }
-  @media screen and (max-width: 800px) { :root { --u: calc(100vw / 210); } }
+  p { font-size: calc(15 * var(--u)); line-height: 1.5; }
+  h1 { font-size: calc(36 * var(--u)); line-height: 1.4; margin-top: calc(12 * var(--u)); }
+  @media screen and (max-width: 1130px) { :root { --u: calc(100vw / 297); } }
 </style>
 </head>
 <body>
 <main class="sheet">
-  <p>現在、勤怠PCは使えません。</p>
-  <h1>手書き勤怠表に<br>記入して<br>ください</h1>
+  <p>現在、勤怠PCは使えません。<br>お手数ですが、</p>
+  <h1>手書き勤怠表に<br>ご記入ください</h1>
 </main>
 </body>
 </html>
