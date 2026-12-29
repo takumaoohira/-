@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勤怠PC 電源を切らないでください｜RAKU SPA 1010 神田</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink: #1e1d1a; --red: #c4281c; --line: #1e1d1a; --u: 1mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #d9d2c5; color: var(--ink);
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; font-weight: 700;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  /* 寸法はすべて --u 基準。印刷は1mm、スマホは画面幅に合わせて縮小 */
+  .sheet {
+    width: calc(210 * var(--u)); height: calc(297 * var(--u)); margin: 0 auto;
+    background: #fff; overflow: hidden; padding: calc(12 * var(--u));
+    display: flex; flex-direction: column;
+  }
+  .main {
+    background: var(--red); color: #fff; border-radius: calc(5 * var(--u));
+    padding: calc(8 * var(--u)) calc(10 * var(--u)) calc(7 * var(--u));
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .tag {
+    background: #fff; color: var(--red); font-weight: 900; font-size: calc(14 * var(--u)); line-height: 1;
+    padding: calc(4 * var(--u)) calc(7 * var(--u)) calc(4.5 * var(--u)); border-radius: calc(2 * var(--u));
+  }
+  .head svg { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  h1 { font-weight: 900; line-height: 1.1; margin-top: calc(1 * var(--u)); white-space: nowrap; }
+  h1 span { display: block; }
+  h1 .a { font-size: calc(48 * var(--u)); }
+  h1 .b { font-size: calc(32.5 * var(--u)); }
+  h1 .c { font-size: calc(20 * var(--u)); }
+  .why { font-size: calc(8.6 * var(--u)); line-height: 1.5; text-align: center; margin: calc(5.5 * var(--u)) 0; }
+  .ng { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(5 * var(--u)); }
+  .ng li {
+    border: calc(.8 * var(--u)) solid var(--red); border-radius: calc(3 * var(--u));
+    text-align: center; font-size: calc(6.4 * var(--u)); line-height: 1.35; font-weight: 900;
+    padding: calc(4 * var(--u)) calc(1 * var(--u)); white-space: nowrap;
+  }
+  .ng svg { display: block; width: calc(8 * var(--u)); height: calc(8 * var(--u)); margin: 0 auto calc(2 * var(--u)); }
+  .off { margin-top: auto; border-top: calc(.6 * var(--u)) solid var(--line); padding-top: calc(5 * var(--u)); }
+  .off h2 { font-size: calc(7.6 * var(--u)); font-weight: 900; line-height: 1.3; }
+  .off p { font-size: calc(6 * var(--u)); line-height: 1.5; margin-top: calc(1 * var(--u)); }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: calc(7 * var(--u)); font-size: calc(5 * var(--u)); line-height: 1.2; }
+  .contact { display: flex; align-items: flex-end; font-size: calc(6 * var(--u)); }
+  .contact i { display: block; width: calc(78 * var(--u)); border-bottom: calc(.4 * var(--u)) solid var(--line); margin-left: calc(3 * var(--u)); }
+  @media screen and (max-width: 800px) { :root { --u: calc(100vw / 210); } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <section class="main">
+    <div class="head">
+      <p class="tag">勤怠PC</p>
+      <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" stroke-width="7"/>
+        <path d="M37 35a22 22 0 1 0 26 0M50 25v24" stroke-width="7"/>
+        <path d="M19 19l62 62" stroke="#c4281c" stroke-width="17" stroke-linecap="butt"/>
+        <path d="M18.5 18.5l63 63" stroke-width="7" stroke-linecap="butt"/>
+      </svg>
+    </div>
+    <h1><span class="a">電源を</span><span class="b">切らないで</span><span class="c">ください</span></h1>
+  </section>
+  <p class="why">電源が切れると、ほかのPCから<br>リモート接続できなくなります。</p>
+  <ul class="ng">
+    <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" stroke="#c4281c" stroke-width="2"/></svg>シャットダウン</li>
+    <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" stroke="#c4281c" stroke-width="2"/></svg>スリープ</li>
+    <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" stroke="#c4281c" stroke-width="2"/></svg>ケーブルを抜く</li>
+  </ul>
+  <section class="off">
+    <h2>電源が切れていたら</h2>
+    <p>電源ボタンを押して起動し、担当者に知らせてください。</p>
+    <div class="foot"><div class="contact">担当者・連絡先<i></i></div><div>RAKU SPA 1010 神田</div></div>
+  </section>
+</main>
+</body>
+</html>
