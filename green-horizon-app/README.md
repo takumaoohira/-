@@ -17,6 +17,7 @@ Cloudflare Pages（ゲーム本体・法的表記ページ）
    ├─ /api/claim          決済後に戻ってきたとき、支払い済みかを Stripe に確認して購入を記録
    ├─ /api/stripe-webhook Stripe からの通知（購入・返金）を署名付きで受け取る
    ├─ /api/license        復元コードで購入済みコースを確認
+   ├─ /api/event          訪問・プレー・広告クリックなどの回数を数える（個人情報は保存しない）
    └─ /api/course         購入済みの人にだけ有料コースのホール情報を配信
 Cloudflare D1（購入履歴のデータベース）
 Stripe（カード・Apple Pay・Google Pay の決済。カード情報やメールアドレスは Stripe だけが保持）
@@ -34,7 +35,8 @@ Stripe（カード・Apple Pay・Google Pay の決済。カード情報やメー
 | `shop.config.json` | 販売者名・メールアドレス・公開URL・価格など。**公開前に【要記入】を埋める** |
 | `build.py` | `../odawarajo-cc/fpv-sim.html` から公開用ファイル（`public/`）と有料コースのデータ（`functions/_data/`）を作る |
 | `functions/` | サーバー側の処理（Cloudflare Pages Functions） |
-| `schema.sql` | 購入履歴のテーブル |
+| `schema.sql` | 購入履歴とアクセス集計のテーブル |
+| `stats.sql` | 流入元ごとの集計（`npm run stats`） |
 | `legal/` | 特定商取引法に基づく表記・利用規約・プライバシーポリシーのひな形 |
 | `sw.template.js` | オフライン対応・高速化の Service Worker |
 | `test/mock-stripe.js` | ローカル確認用の「にせStripe」 |
@@ -91,6 +93,24 @@ npx wrangler pages secret put STRIPE_WEBHOOK_SECRET --project-name green-horizon
 - プロフィールの「リンク」に公開URLを追加します。
 - ストーリーズでは「リンク」スタンプに公開URLを貼ります。
 - Instagram 内のブラウザでもそのまま遊べて購入もできます。ホーム画面に追加したいときは、右上の「…」→「外部ブラウザで開く」から行います（ゲーム画面にも案内を出しています）。
+
+### 6. 広告リンク（アフィリエイト）を載せる
+
+1. アフィリエイトの管理画面で作ったリンク（`https://` で始まる部分）を、`shop.config.json` の `ads` の `url` に貼ります。空のままなら表示されません。
+2. 広告を増やすときは `id`（半角の英小文字と数字）を重ならないように付けます。
+3. `npm run deploy` で公開します。スコアカードの下に「広告」表記つきで表示されます。
+
+計測用の画像タグが付いた広告コード（A8.net など）は、この欄にはそのまま貼れません。コードの改変を禁じている場合があるので、URLだけを抜き出さず、先に各社の規約を確認してください。
+
+### 7. どこから来たかを調べる
+
+SNSには、流入元を付けたURLを載せます。
+
+- X：`https://（公開URL）/?utm_source=x`
+- Instagram：`https://（公開URL）/?utm_source=instagram`
+- ほかに `line`、`tiktok`、`youtube`、`qr` が使えます。それ以外は `other` にまとめます。
+
+`npm run stats` で、直近30日の訪問・プレー開始・完走・シェア・広告クリック・コース購入の回数が流入元ごとに出ます。集計を追加する前にデータベースを作っていた場合は、もう一度 `npm run db:remote` を実行してください（購入履歴は消えません）。
 
 ## ローカルで確かめる（任意）
 

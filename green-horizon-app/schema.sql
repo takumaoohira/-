@@ -12,3 +12,12 @@ CREATE TABLE IF NOT EXISTS entitlements (
 );
 CREATE INDEX IF NOT EXISTS idx_ent_code ON entitlements(code);
 CREATE INDEX IF NOT EXISTS idx_ent_pi ON entitlements(payment_intent);
+
+-- アクセス集計（日付・流入元・出来事ごとの回数のみ。個人を区別する情報は保存しない）
+CREATE TABLE IF NOT EXISTS stats (
+  day TEXT NOT NULL,                        -- 日本時間の日付 YYYY-MM-DD
+  src TEXT NOT NULL,                        -- 流入元（x / instagram / share / direct など）
+  ev  TEXT NOT NULL,                        -- visit / play / finish / share / buy / ad-（広告ID）
+  n   INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, src, ev)
+);

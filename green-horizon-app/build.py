@@ -58,7 +58,13 @@ courses_data = {k: v for k, v in courses_data.items() if k in paid}
 
 # ---- 3) 公開用の head（PWA・OGP・ショップ設定）と Service Worker の登録 ----
 url = CFG["site_url"].rstrip("/")
-shop = {"api": "/api", "paid": paid,
+ads = [a for a in CFG.get("ads", []) if a["url"].strip()]
+for a in ads:
+    if not re.fullmatch(r"[a-z0-9]{1,16}", a["id"]): die(f"広告の id は半角の英小文字と数字だけにしてください：{a['id']}")
+    if not re.match(r"https://[^\s\"<>]+$", a["url"].strip()): die(f"広告「{a['title']}」の url は https:// で始まるリンクだけを貼ってください")
+if len({a["id"] for a in ads}) != len(ads): die("広告の id が重複しています")
+ads = [{"id": a["id"], "title": a["title"], "text": a.get("text", ""), "url": a["url"].strip()} for a in ads]
+shop = {"api": "/api", "paid": paid, "ads": ads,
         "legal": [["特定商取引法に基づく表記", "/legal/tokushoho"], ["利用規約", "/legal/terms"], ["プライバシーポリシー", "/legal/privacy"]]}
 desc = "ブラウザで遊べる本格3Dゴルフ。小田原城CCは無料、追加コースは1コース税込100円の買い切り。"
 head = f'''<meta charset="utf-8">
@@ -78,7 +84,7 @@ head = f'''<meta charset="utf-8">
 <meta property="og:url" content="{url}/">
 <meta property="og:image" content="{url}/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script>window.GH_SHOP={json.dumps(shop, ensure_ascii=False)};</script>
+<script>window.GH_SHOP={json.dumps(shop, ensure_ascii=False).replace("<", chr(92) + "u003c")};</script>
 '''
 out = re.sub(r"<title>.*?</title>", "<title>GREEN HORIZON ゴルフ</title>", out, count=1)
 out = "<!doctype html>\n<html lang=\"ja\">\n<head>\n" + head + out
@@ -90,13 +96,15 @@ if 'name:"' + world[0]["name"] + '",pts' in out: die("ワールドヘリテー�
 for m in re.finditer(r'<script type="application/json" id="course-[^"]+" data-course>(.*?)</script>', out, flags=re.S):
     if '"holes"' in m.group(1) and json.loads(m.group(1))["id"] in paid: die("有料コースのホール情報が残っています")
 
-os.makedirs(PUB, exist_ok=True)
+os.makedirs(os.path.join(PUB, "legal"), exist_ok=True)
 open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(out)
 ver = hashlib.sha256(out.encode()).hexdigest()[:10]
 
 data_js = "// build.py が自動生成（編集しない）。有料コースのデータ。\nexport default " + json.dumps({"meta": courses_meta, "data": courses_data}, ensure_ascii=False) + ";\n"
 os.makedirs(os.path.join(ROOT, "functions", "_data"), exist_ok=True)
 open(os.path.join(ROOT, "functions", "_data", "courses.js"), "w", encoding="utf-8").write(data_js)
+events = ["visit", "play", "finish", "share", "buy"] + ["ad-" + a["id"] for a in ads]
+open(os.path.join(ROOT, "functions", "_data", "events.js"), "w", encoding="utf-8").write("// build.py が自動生成（編集しない）。集計する出来事の一覧。\nexport default " + json.dumps(events) + ";\n")
 
 # ---- 4) マニフェスト・Service Worker・ヘッダー ----
 manifest = {
@@ -121,6 +129,6 @@ for name in ("tokushoho", "terms", "privacy"):
     open(os.path.join(PUB, "legal", name + ".html"), "w", encoding="utf-8").write(t)
 
 todo = sorted({m for m in re.findall(r"【要記入：[^】]*】", json.dumps(CFG, ensure_ascii=False))})
-print(f"public/index.html {len(out)/1e6:.1f}MB  有料コース: {', '.join(f'{k}={v}円' for k, v in paid.items())}  版: {ver}")
+print(f"public/index.html {len(out)/1e6:.1f}MB  有料コース: {', '.join(f'{k}={v}円' for k, v in paid.items())}  広告: {len(ads)}件  版: {ver}")
 if todo:
     print("※ shop.config.json の未記入項目（公開前に必ず記入）：\n  " + "\n  ".join(todo))

@@ -219,6 +219,13 @@ kbd{font-family:var(--f-num);font-size:11px;border:1px solid var(--line);border-
 .t-legal{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px}
 .t-legal a{color:rgba(255,255,255,.75);pointer-events:auto}
 #tInApp{position:absolute;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 24px);top:calc(10px + env(safe-area-inset-top,0px));padding:7px 12px;border-radius:10px;background:rgba(10,16,14,.8);color:#fff;font-size:12px;line-height:1.5;text-align:center;box-sizing:border-box}
+/* スコアカード下のシェア・広告（公開版のみ） */
+#scMore{display:grid;gap:8px;margin-top:12px}#scMore[hidden]{display:none}
+#scMore a{box-sizing:border-box;text-decoration:none;color:inherit}
+#scMore .sc-x{justify-content:center;text-align:center;padding:12px;font-size:15px;font-weight:800}
+#scMore .sc-ad{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);line-height:1.5}
+#scMore .sc-ad i{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:4px;background:#fff;color:#1d2420}
+#scMore .sc-ad small{grid-column:2;font-size:12px;color:var(--muted)}
 #title.st-sub #tInApp,#title.st-sub .t-foot,#title.st-sub .t-logo{display:none}
 #title.st-sub .t-inner{justify-content:flex-start;overflow-y:auto;padding-top:calc(18px + env(safe-area-inset-top,0px))}
 #title.inapp:not(.st-sub) .t-inner{padding-top:calc(64px + env(safe-area-inset-top,0px))}
@@ -395,7 +402,7 @@ kbd{font-family:var(--f-num);font-size:11px;border:1px solid var(--line);border-
   </div>
 
   <div class="modal" id="mShop" hidden role="dialog" aria-modal="true" aria-labelledby="shH"><div class="box" id="shBox"></div></div>
-  <div class="modal" id="mCard" hidden><div class="box"><h2>スコアカード</h2><div class="sc" id="scBody"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="bCardClose">閉じる</button></div></div></div>
+  <div class="modal" id="mCard" hidden><div class="box"><h2>スコアカード</h2><div class="sc" id="scBody"></div><div id="scMore" hidden></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="bCardClose">閉じる</button></div></div></div>
 
   <div class="modal" id="mSet" hidden><div class="box"><h2>設定</h2>
     <div class="set">
@@ -1539,7 +1546,7 @@ async function licApply(code,courses){LIC.code=code||LIC.code;LIC.courses=course
     if(!data||!data.holes){data=await shopApi(`/course?id=${encodeURIComponent(id)}&code=${encodeURIComponent(LIC.code)}`);lsSet("gh-course-"+id,JSON.stringify(data))}
     installCourse(id,data)}
   buildCourseUI()}
-async function shopInit(){if(!SHOP)return;$("tShop").hidden=false;
+async function shopInit(){if(!SHOP)return;trackVisit();$("tShop").hidden=false;
   const L=$("tLegal");L.hidden=false;L.innerHTML=(SHOP.legal||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("");
   if(/Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)){const t=$("tInApp");t.hidden=false;t.innerHTML='アプリ内ブラウザで表示中。右上「…」→「外部ブラウザで開く」でホーム画面に追加できます<button type="button" aria-label="閉じる">✕</button>';$("title").classList.add("inapp");t.querySelector("button").onclick=e=>{e.stopPropagation();t.hidden=true;$("title").classList.remove("inapp")}}
   // 端末に保存した購入情報と、キャッシュしたコースデータを先に反映（オフラインでも遊べる）
@@ -1547,8 +1554,21 @@ async function shopInit(){if(!SHOP)return;$("tShop").hidden=false;
   const q=new URLSearchParams(location.search),paid=q.get("paid");
   if(paid||q.has("canceled")){history.replaceState(null,"",location.pathname+location.hash)}
   if(paid){shopShow("wait","決済を確認しています…");
-    for(let i=0;i<6;i++){try{const r=await shopApi("/claim",{session_id:paid});await licApply(r.code,r.courses);shopShow("done",r.course);return}catch(e){if(i===5){shopShow("error",e.message+"。時間をおいて「購入・復元」から復元コードで復元してください。");return}await new Promise(r=>setTimeout(r,1500))}}}
+    for(let i=0;i<6;i++){try{const r=await shopApi("/claim",{session_id:paid});await licApply(r.code,r.courses);track("buy");shopShow("done",r.course);return}catch(e){if(i===5){shopShow("error",e.message+"。時間をおいて「購入・復元」から復元コードで復元してください。");return}await new Promise(r=>setTimeout(r,1500))}}}
   if(LIC.code){try{const r=await shopApi(`/license?code=${encodeURIComponent(LIC.code)}`);await licApply(LIC.code,r.courses)}catch(e){/* オフラインなどは端末の情報で続行 */}}}
+/* 集計とシェア・広告（公開版のみ）。Cookieや利用者を区別する番号は使わず、「流入元」と「出来事」の回数だけを数える */
+const SRC=(()=>{if(!SHOP)return"";let s="";try{s=sessionStorage.getItem("gh-src")||""}catch(e){}if(s)return s;
+  s=(new URLSearchParams(location.search).get("utm_source")||"").toLowerCase();
+  if(!s){let h="";try{h=new URL(document.referrer).hostname}catch(e){}s=/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(h)?"x":/(^|\.)instagram\.com$/.test(h)||/Instagram/i.test(navigator.userAgent)?"instagram":"direct"}
+  return s})();
+function track(ev){if(!SHOP)return;try{navigator.sendBeacon((SHOP.api||"/api")+"/event",JSON.stringify({ev,src:SRC}))}catch(e){}}
+function trackVisit(){let seen=false;try{seen=!!sessionStorage.getItem("gh-src");sessionStorage.setItem("gh-src",SRC)}catch(e){}if(!seen)track("visit")}
+function scoreMore(){const B=$("scMore");if(!SHOP||!B)return;const me=MT.on?MT.players.find(P=>!P.cpu):null,sc=MT.on?(me?me.scores:[]):st.scores,n=sc.filter(s=>s!=null).length;
+  B.hidden=!n;if(!n){B.innerHTML="";return}
+  const tot=sc.reduce((a,s)=>a+(s||0),0),par=toParTxt(sc),txt=`GREEN HORIZON「${COURSES[COURSE_ID].name}」を${n===18?"18ホール":n+"ホールまで"} ${tot}打（${par==="E"?"イーブンパー":par}）で回りました！ #GREENHORIZON #ゴルフゲーム`;
+  B.innerHTML=`<a class="btn sc-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(location.origin+"/?utm_source=share")}">スコアをXでシェア</a>`+
+    (SHOP.ads||[]).map(a=>`<a class="sc-ad" target="_blank" rel="sponsored noopener" data-ad="${esc(a.id)}" href="${esc(a.url)}"><i>広告</i><b>${esc(a.title)}</b>${a.text?`<small>${esc(a.text)}</small>`:""}</a>`).join("");
+  B.querySelector(".sc-x").onclick=()=>track("share");B.querySelectorAll(".sc-ad").forEach(a=>a.onclick=()=>track("ad-"+a.dataset.ad))}
 function shopClose(){$("mShop").hidden=true}
 function shopShow(mode,arg){const B=$("shBox"),M=$("mShop");M.hidden=false;const c=COURSES[arg]||{};
   const legal=`<div class="sh-legal">${(SHOP.legal||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`;
@@ -2412,7 +2432,7 @@ $("bAims").onclick=()=>toggle("aims","bAims");$("bGuide").onclick=()=>toggle("gu
 ["bAims","bGuide","bCam"].forEach((id,i)=>$(id).setAttribute("aria-pressed",cfg[["aims","guide","cam"][i]]));
 $("bOK").onclick=()=>{if(st.phase!=="aim"||mtLock())return;st.strokes++;st.scores[st.hole]=st.strokes;st.phase="holed";toast("OK！",`${st.strokes}打 · ${totalTxt()}`,2500);$("bOK").hidden=true;$("bGive").hidden=true;$("bNext").hidden=false;$("bNext").textContent=st.hole<17?"次のホールへ ▶":"スコアカード ▶";mtHoled();updateHoleUI()};
 $("bGive").onclick=()=>{if(st.phase!=="aim"||mtLock())return;mtGiveUp()};
-$("bNext").onclick=()=>{if(MT.on&&MT.players.some(P=>!P.done))return;if(st.hole<17)loadHole(st.hole+1);else openCard()};
+$("bNext").onclick=()=>{if(MT.on&&MT.players.some(P=>!P.done))return;if(st.hole<17)loadHole(st.hole+1);else{if(st.fin!==st.scores&&st.scores.every(s=>s!=null)){st.fin=st.scores;track("finish")}openCard()}};
 const sel=$("holeSel");
 function fillHoleSel(){sel.innerHTML="";HOLES.forEach((h,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${h.n}番 PAR${h.p} ${h.y}Y`+(h.name?` ${h.name}`:"");sel.appendChild(o)})}
 function setCourse(id,load){if(!COURSES[id]||isLocked(id)){if(SHOP&&COURSES[id]&&load!==false){shopShow("buy",id);buildCourseUI();return}id="odawara"}cfg.course=id;saveCfg();COURSE_ID=id;HOLES=COURSES[id].holes;st.scores=Array(18).fill(null);if(MT.on)MT.players.forEach(P=>{P.scores=Array(18).fill(null)});fillHoleSel();$("courseSel").value=id;
@@ -2433,7 +2453,7 @@ $("bView").onclick=()=>setView(!cfg.tp);setView(cfg.tp!==false);
 $("bBgm").onclick=()=>{auInit();cfg.bgm=cfg.bgm?0:1;saveCfg();applyVol();$("bBgm").setAttribute("aria-pressed",!!cfg.bgm);document.querySelectorAll("#sBgm button").forEach((x,j)=>x.setAttribute("aria-pressed",j===cfg.bgm))};
 $("bBgm").setAttribute("aria-pressed",!!cfg.bgm);setChar(cfg.char|0);
 $("bCard").onclick=openCard;$("bCardClose").onclick=()=>{$("mCard").hidden=true};
-function openCard(){if(MT.on)return mtCard();const row=(a,b)=>{let h="<tr><th>H</th>";for(let i=a;i<b;i++)h+=`<th>${i+1}</th>`;h+=`<th>${a?"IN":"OUT"}</th></tr><tr><th>PAR</th>`;let ps=0,ss2=0,any=false;
+function openCard(){scoreMore();if(MT.on)return mtCard();const row=(a,b)=>{let h="<tr><th>H</th>";for(let i=a;i<b;i++)h+=`<th>${i+1}</th>`;h+=`<th>${a?"IN":"OUT"}</th></tr><tr><th>PAR</th>`;let ps=0,ss2=0,any=false;
   for(let i=a;i<b;i++){h+=`<td>${HOLES[i].p}</td>`;ps+=HOLES[i].p}h+=`<td>${ps}</td></tr><tr><th>打数</th>`;
   for(let i=a;i<b;i++){const s=st.scores[i];if(s!=null){ss2+=s;any=true}h+=`<td class="${s==null?"":s<HOLES[i].p?"u":s>HOLES[i].p?"o":""}">${s??"—"}</td>`}h+=`<td>${any?ss2:"—"}</td></tr>`;return[h,ss2,any]};
   const [o,os]=row(0,9),[n,ns]=row(9,18);const tot=st.scores.reduce((a,s)=>a+(s||0),0);
@@ -2613,7 +2633,7 @@ function titleRefresh(){const c=cfg.course||"odawara";$("tNewSub").textContent=`
   document.querySelectorAll("[data-course]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.course===c));document.querySelectorAll("[data-char]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.char===(cfg.char|0)))}
 function titleShow(which){TT.state=which;$("title").classList.toggle("st-match",which==="match");$("title").classList.toggle("st-sub",which!=="press"&&which!=="menu");$("tPress").hidden=which!=="press";$("tMenu").hidden=which!=="menu";$("tPickCourse").hidden=which!=="course";$("tPickMatch").hidden=which!=="match";if(which==="match")mtSetupRender();$("tPickGolfer").hidden=which!=="golfer";titleRefresh();
   const first=$("title").querySelector(which==="menu"?".t-menu .t-btn:not([disabled])":which==="press"?"#tPress":`#tPick${which==="course"?"Course":which==="match"?"Match":"Golfer"} .t-card[aria-pressed="true"]`);if(first)setTimeout(()=>first.focus({preventScroll:true}),30)}
-function titleStart(hole,scores,force){uiSnd("start");const T=$("title");const fl=document.createElement("div");fl.id="tFlash";T.appendChild(fl);requestAnimationFrame(()=>{fl.style.opacity=".85";setTimeout(()=>fl.style.opacity="0",160)});
+function titleStart(hole,scores,force){track("play");uiSnd("start");const T=$("title");const fl=document.createElement("div");fl.id="tFlash";T.appendChild(fl);requestAnimationFrame(()=>{fl.style.opacity=".85";setTimeout(()=>fl.style.opacity="0",160)});
   if(isLocked(cfg.course||"odawara"))cfg.course="odawara";const id=cfg.course||"odawara",need=force||id!==COURSE_ID||hole!==st.hole||st.strokes>0||st.scores.some(x=>x!=null);
   setTimeout(()=>{if(id!==COURSE_ID)setCourse(id,false);st.scores=scores||Array(18).fill(null);if(need)loadHole(hole);else{updateHoleUI();caddieSay(HD.h.name?`${HD.h.n}番「${HD.h.name}」です。よろしくお願いします！`:`${HD.h.n}番ホールです。よろしくお願いします！`,4500)}
     T.classList.add("out");setTimeout(()=>{T.hidden=true;TT.run=false},750)},420)}

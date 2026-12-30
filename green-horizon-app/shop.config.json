@@ -4,6 +4,11 @@
   "site_url": "https://【要記入：公開URL 例 green-horizon.pages.dev】",
   "free_courses": ["odawara"],
   "price_yen": { "world": 100, "tenrei": 100 },
+  "_広告の説明": "アフィリエイトの管理画面で作ったリンクを url に貼ると、スコアカードの下に【広告】表記つきで表示されます。url が空の広告は表示されません。",
+  "ads": [
+    { "id": "gora", "title": "ゴルフ場を予約する", "text": "楽天GORAで実際のコースを探す", "url": "" },
+    { "id": "gear", "title": "ゴルフ用品を見る", "text": "楽天市場でボールやグローブを探す", "url": "" }
+  ],
   "seller": {
     "name": "【要記入：販売事業者名（氏名）】",
     "manager": "【要記入：運営責任者（氏名）】",
