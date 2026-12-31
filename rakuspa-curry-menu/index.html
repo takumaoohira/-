@@ -21,17 +21,17 @@
   small, i { font-style: normal; }
 
   /* 主役 */
-  .hero { position: absolute; inset: 0 0 auto; height: 136mm; }
+  .hero { position: absolute; inset: 0 0 auto; height: 122mm; }
   .hero > img { width: 100%; display: block; }
   h1 {
     position: absolute; top: calc(var(--u) * 13); right: calc(var(--u) * 12); writing-mode: vertical-rl; white-space: nowrap;
-    font-size: calc(var(--u) * 14.5); line-height: 1.4; letter-spacing: .06em; text-shadow: 0 0 calc(var(--u) * 4) rgba(21,12,7,.8);
+    font-size: calc(var(--u) * 12.8); line-height: 1.4; letter-spacing: .06em; text-shadow: 0 0 calc(var(--u) * 4) rgba(21,12,7,.8);
   }
   h1 span { display: block; } h1 span + span { margin-top: 1.4em; }
   .entry { position: absolute; left: 13mm; top: 11mm; display: flex; align-items: center; gap: 4mm; font-size: 4.6mm; line-height: 1.6; text-shadow: 0 0 1.5mm var(--yami), 0 0 3mm var(--yami); }
   .entry img { width: 27mm; height: 27mm; display: block; border-radius: 50%; clip-path: circle(49.4%); }
 
-  .kakuni { position: absolute; left: 13mm; right: 13mm; top: 127.5mm; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; }
+  .kakuni { position: absolute; left: 13mm; right: 13mm; top: 113mm; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; }
   .kakuni h2 { font-size: 8.6mm; line-height: 1.3; white-space: nowrap; }
   p { font-size: 3.5mm; line-height: 1.8; letter-spacing: .02em; }
   .kakuni p { margin-top: 1.5mm; }
@@ -41,29 +41,30 @@
   .kakuni .price { font-size: 12.5mm; } .kakuni .price + .price { margin-top: 2.5mm; }
 
   /* グランプリ */
-  .gp { position: absolute; left: 0; right: 0; top: 147.5mm; height: 52mm; }
+  .gp { position: absolute; left: 0; right: 0; top: 138mm; height: 72mm; }
   .gp > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .gp .in { position: absolute; left: 13mm; right: 13mm; top: 12mm; display: grid; grid-template-columns: 1fr auto; gap: 0 6mm; align-items: center; }
-  .gp h2 { font-size: 6.8mm; line-height: 1.4; margin-bottom: 1.8mm; }
+  .gp .in { position: absolute; left: 13mm; right: 13mm; top: 45.5mm; display: grid; grid-template-columns: 1fr auto; gap: 0 6mm; align-items: center; }
+  .gp h2 { position: absolute; left: 13mm; top: 12mm; font-size: 8.4mm; line-height: 1.45; text-shadow: 0 0 1.5mm var(--yami), 0 0 4mm var(--yami); }
+  .gp p { font-size: 3.4mm; line-height: 1.65; text-shadow: 0 0 1.5mm var(--yami); }
   .crowd { text-align: right; font-size: 5mm; line-height: 1; white-space: nowrap; }
-  .crowd b { font-weight: 400; font-size: 19mm; letter-spacing: -.02em; color: var(--lou); margin: 0 1mm; }
-  .figs { text-align: right; font-size: 4.4mm; line-height: 1.5; margin-top: 2.5mm; white-space: nowrap; }
+  .crowd b { font-weight: 400; font-size: 16mm; letter-spacing: -.02em; color: var(--lou); margin: 0 1mm; }
+  .figs { text-align: right; font-size: 4.4mm; line-height: 1.5; margin-top: 1.5mm; white-space: nowrap; }
   .figs span + span { margin-left: 5mm; }
 
   /* 三品 */
-  .three { position: absolute; left: 13mm; right: 13mm; top: 199mm; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5mm; }
-  .three img { width: 114%; margin: 0 -7%; display: block; }
-  .three h3 { font-size: 4.55mm; line-height: 1.3; white-space: nowrap; margin-top: -.5mm; letter-spacing: -.02em; }
+  .three { position: absolute; left: 13mm; right: 13mm; top: 208.5mm; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5mm; }
+  .three img { width: 104%; margin: 0 -2%; display: block; }
+  .three h3 { font-size: 4.55mm; line-height: 1.3; white-space: nowrap; margin-top: -2.5mm; letter-spacing: -.02em; }
   .three p { font-size: 3.1mm; line-height: 1.6; }
   .three .price { margin-top: 2mm; font-size: 9mm; }
   .zei { font-family: "Zen Old Mincho", serif; font-size: 2.9mm; color: var(--usu); letter-spacing: 0; margin-left: 1.6mm; }
 
-  .today { position: absolute; left: 13mm; right: 13mm; top: 265mm; border-top: .2mm solid rgba(205,191,169,.35); padding-top: 3.2mm; display: flex; justify-content: space-between; align-items: baseline; }
+  .today { position: absolute; left: 13mm; right: 13mm; top: 267.5mm; border-top: .2mm solid rgba(205,191,169,.35); padding-top: 2.4mm; display: flex; justify-content: space-between; align-items: baseline; }
   .today h3 { font-size: 4.55mm; line-height: 1.2; } .today h3 small { font-size: 3.4mm; margin-left: 1mm; }
   .today .price { font-size: 6.6mm; } .today .price small { font-size: 2.9mm; } .today .zei { font-size: 2.7mm; margin-left: 1mm; }
   .today > div { display: flex; align-items: baseline; gap: 2.5mm; white-space: nowrap; }
-  .foot { position: absolute; left: 13mm; right: 13mm; bottom: 6mm; display: flex; justify-content: space-between; align-items: flex-end; }
-  .foot p { font-size: 2.6mm; line-height: 1.6; color: var(--usu); letter-spacing: 0; }
+  .foot { position: absolute; left: 13mm; right: 13mm; bottom: 5mm; display: flex; justify-content: space-between; align-items: flex-end; }
+  .foot p { font-size: 2.6mm; line-height: 1.5; color: var(--usu); letter-spacing: 0; }
   .foot .shop { font-size: 4.6mm; line-height: 1.2; color: var(--meshi); white-space: nowrap; }
 
   /* スマホ */
@@ -80,7 +81,9 @@
     .kakuni { margin-top: 12px; } .kakuni h2 { font-size: 28px; } .kakuni p { margin: 10px 0 20px; }
     .price, .three .price { font-size: 40px; margin-top: 12px; } .kakuni .price { font-size: 46px; } .kakuni .price + .price { margin-top: 12px; }
     .price small { font-size: 14px; margin-left: 4px; } .price i { font-size: 17px; margin-right: 10px; }
-    .gp { margin-top: 32px; padding: 48px 0; } .gp h2 { font-size: 27px; margin-bottom: 12px; }
+    .gp { margin-top: 32px; overflow: hidden; } .gp > img { position: static; width: 140%; height: auto; margin-left: -40%; max-width: none; }
+    .gp h2 { position: relative; left: auto; top: auto; margin: calc(var(--u) * -26) 24px 12px; font-size: 27px; } .gp p { font-size: 15px; line-height: 1.9; }
+    .three { margin-top: 48px; }
     .crowd { text-align: left; font-size: 18px; margin-top: 26px; } .crowd b { font-size: 70px; margin: 0 4px; }
     .figs { text-align: left; font-size: 17px; margin-top: 12px; } .figs span + span { margin-left: 20px; }
     .three section + section { margin-top: 44px; } .three h3 { font-size: 23px; margin: 10px 0 6px; }
@@ -110,10 +113,10 @@
   </section>
 
   <section class="gp">
-    <img src="img/one-stage.jpg" alt="">
+    <img src="img/one-stage.jpg" alt="神田カレーグランプリ2026の会場ステージ">
+    <h2>カレーの街の、<br>頂上決戦。</h2>
     <div class="in">
       <div>
-        <h2>カレーの街の、頂上決戦。</h2>
         <p>カレー激戦区・神田のナンバーワンを、食べた人の<br>一票で決める秋の祭典。2026年は秋晴れの小川広場が、<br>二日間、食べ比べを楽しむ人で大いに賑わいました。<br>当店は予選50店から20店に残り、二年続けて決定戦へ。</p>
       </div>
       <div>
