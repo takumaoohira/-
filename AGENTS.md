@@ -11,6 +11,7 @@ Codex は `AGENTS.md`、Claude Code は `CLAUDE.md`（このファイルを参�
 | フォルダ | 内容 |
 |---|---|
 | `rakuspa-menu/` | RAKU SPA 1010 神田 ドリンク＆スナックセットメニュー（A4、HTML / PDF / PNG） |
+| `rakuspa-curry-menu/` | RAKU SPA 1010 神田 カレーのお品書き（A4・1ページ、HTML / PDF / PNG。神田カレーグランプリ2026出場の紹介入り） |
 | `rakuspa-campaign/` | RAKU SPA 1010 神田 キャンペーン告知ページ |
 | `odawarajo-cc/` | 小田原城カントリー倶楽部 攻略ガイド・3D シミュレーター・コース管理 xlsx |
 | `tokyo-skytree/` | 東京スカイツリー関連ページ（`data/`, `docs/`, `tools/` あり） |
