@@ -40,6 +40,9 @@
   .price i { color: var(--meshi); font-size: 4.2mm; margin-right: 2.5mm; letter-spacing: 0; }
   .kakuni .price { font-size: 10.5mm; text-align: right; } .kakuni .price + .price { margin-top: 2mm; }
 
+  .no1 { position: absolute; left: calc(var(--u) * 134); top: calc(var(--u) * 77); width: calc(var(--u) * 27); height: calc(var(--u) * 27); border-radius: 50%; background: var(--lou); color: #3a1604;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: "Zen Antique", serif; line-height: 1.15; transform: rotate(-8deg); }
+  .no1 span { font-size: calc(var(--u) * 3.7); } .no1 span + span { font-size: calc(var(--u) * 5.4); } .no1 b { font-weight: 400; font-size: calc(var(--u) * 8.6); line-height: 1; }
   .osusume, .plus { font-family: "Zen Antique", serif; white-space: nowrap; }
   .osusume { font-size: 5mm; line-height: 1; margin-bottom: 1.6mm; text-shadow: 0 0 1.5mm var(--yami), 0 0 3mm var(--yami); }
   .plus { font-size: 4.2mm; line-height: 1; margin-top: 2.2mm; text-align: right; }
@@ -63,15 +66,22 @@
   .three .price { margin-top: 1.4mm; font-size: 7.4mm; }
   .zei { font-family: "Zen Old Mincho", serif; font-size: 2.9mm; color: var(--usu); letter-spacing: 0; margin-left: 1.6mm; }
 
-  .today { position: absolute; left: 13mm; right: 13mm; top: 260.5mm; border-top: .2mm solid rgba(205,191,169,.35); padding-top: 2.4mm; display: flex; justify-content: space-between; align-items: baseline; }
+  .today { position: absolute; left: 13mm; right: 13mm; top: 259.8mm; border-top: .2mm solid rgba(205,191,169,.35); padding-top: 2.4mm; display: flex; justify-content: space-between; align-items: baseline; }
   .today h3 { font-size: 4.55mm; line-height: 1.2; } .today h3 small { font-size: 3.4mm; margin-left: 1mm; }
   .today .price { font-size: 6.6mm; } .today .price small { font-size: 2.9mm; } .today .zei { font-size: 2.7mm; margin-left: 1mm; }
   .today > div { display: flex; align-items: baseline; gap: 2.5mm; white-space: nowrap; }
-  .topping { position: absolute; left: 13mm; right: 13mm; top: 271.5mm; display: flex; justify-content: space-between; align-items: baseline; border-top: .2mm solid rgba(205,191,169,.35); padding-top: 2mm; font-size: 3.7mm; line-height: 1.2; white-space: nowrap; }
+  .topping { position: absolute; left: 13mm; right: 13mm; top: 273.5mm; display: flex; justify-content: space-between; align-items: baseline; border-top: .2mm solid rgba(205,191,169,.35); padding-top: 2mm; font-size: 3.4mm; line-height: 1.2; white-space: nowrap; }
   .topping h3 { font-size: 4.55mm; } .topping b { font-family: "Zen Antique", serif; font-weight: 400; font-size: 5mm; color: var(--lou); }
   .foot { position: absolute; left: 13mm; right: 13mm; bottom: 4mm; display: flex; justify-content: space-between; align-items: flex-end; }
   .foot p { font-size: 2.6mm; line-height: 1.5; color: var(--usu); letter-spacing: 0; }
   .foot .shop { font-size: 4.6mm; line-height: 1.2; color: var(--meshi); white-space: nowrap; }
+
+  .price .komi { font-size: 3.5mm; }
+  .today .price .komi { font-size: 3.3mm; }
+  .today h3 small { display: block; margin: .8mm 0 0; font-size: 3.2mm; line-height: 1.2; }
+  .today > div { align-items: flex-start; }
+  .topping small { font-size: 2.9mm; margin: 0 -1.2mm 0 -.9mm; }
+  .foot p { white-space: nowrap; font-size: 2.5mm; }
 
   /* スマホ */
   @media screen and (max-width: 820px) {
@@ -100,6 +110,10 @@
     .topping { position: relative; left: auto; right: auto; top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin: 20px 24px 0; padding-top: 20px; font-size: 15px; } .topping h3 { grid-column: 1 / -1; font-size: 19px; } .topping b { font-size: 20px; }
     .three p { white-space: normal; }
     .foot { padding-top: 24px; } .foot p { font-size: 12px; } .foot .shop { font-size: 20px; margin-top: 18px; }
+    .no1 { left: calc(var(--u) * 102); top: calc(var(--u) * 120); transform: rotate(-8deg) scale(1.35); }
+    .price .komi, .today .price .komi { font-size: 15px; } .today h3 small { font-size: 13px; margin-top: 4px; }
+    .topping { grid-template-columns: 1fr; } .topping small { font-size: 14px; }
+    .foot p { white-space: normal; font-size: 12px; }
   }
 </style>
 </head>
@@ -108,6 +122,7 @@
   <div class="hero">
     <img src="img/one-kakuni.jpg" alt="RAKUSPA角煮カレー">
     <h1><span>湯あがりに、</span><span>神田の本気。</span></h1>
+    <div class="no1"><span>当店カレー</span><span>人気</span><b>No.1</b></div>
     <div class="entry"><img src="img/kanda-curry-gp-logo.png" alt="神田カレーグランプリ"><span>神田カレーグランプリ2026<br>決定戦出場</span></div>
   </div>
   <section class="kakuni">
@@ -117,9 +132,9 @@
       <p>とろける角煮に、濃厚なスパイスのルー。<br>じわじわ辛くて、旨味が追いかけてきます。</p>
     </div>
     <div>
-      <div class="price"><i>角煮2枚</i>1,390<small>円（税込）</small></div>
-      <div class="price"><i>角煮3枚</i>1,590<small>円（税込）</small></div>
-      <div class="plus">あと200円で、角煮をもう1枚</div>
+      <div class="price"><i>角煮2枚</i>1,264<small>円<span class="komi">（税込1,390円）</span></small></div>
+      <div class="price"><i>角煮3枚</i>1,446<small>円<span class="komi">（税込1,590円）</span></small></div>
+      <div class="plus">あと税込200円で、角煮をもう1枚</div>
     </div>
   </section>
 
@@ -138,20 +153,20 @@
   </section>
 
   <div class="three">
-    <section><img src="img/one-mince.jpg" alt=""><h3>近江牛ミンチカレー</h3><p>温玉をくずして、まろやかに。</p><div class="price">1,628<small>円（税込）</small></div></section>
-    <section><img src="img/one-katsu.jpg" alt=""><h3>プレミアムロースかつカレー</h3><p>衣はざくり、ルーはとろり。</p><div class="price">1,518<small>円（税込）</small></div></section>
-    <section><img src="img/one-butter.jpg" alt=""><h3>バターチキンカレー</h3><p>ごろっとチキンに、なめらかなルー。</p><div class="price">1,188<small>円（税込）</small></div></section>
+    <section><img src="img/one-mince.jpg" alt=""><h3>近江牛ミンチカレー</h3><p>温玉をくずして、まろやかに。</p><div class="price">1,480<small>円<span class="komi">（税込1,628円）</span></small></div></section>
+    <section><img src="img/one-katsu.jpg" alt=""><h3>プレミアムロースかつカレー</h3><p>衣はざくり、ルーはとろり。</p><div class="price">1,380<small>円<span class="komi">（税込1,518円）</span></small></div></section>
+    <section><img src="img/one-butter.jpg" alt=""><h3>バターチキンカレー</h3><p>ごろっとチキンに、なめらかなルー。</p><div class="price">1,080<small>円<span class="komi">（税込1,188円）</span></small></div></section>
   </div>
 
   <div class="today">
-    <div><h3>today'sカレー</h3><div class="price">1,078<small>円（税込）</small></div></div>
-    <div><h3>today'sカレー<small>ランチセット</small></h3><div class="price">1,133<small>円（税込）</small></div></div>
+    <div><h3>today'sカレー</h3><div class="price">980<small>円<span class="komi">（税込1,078円）</span></small></div></div>
+    <div><h3>ランチセット<small>today'sカレー＋サラダ・ドリンク</small></h3><div class="price">1,030<small>円<span class="komi">（税込1,133円）</span></small></div></div>
   </div>
   <div class="topping">
-    <h3>トッピング</h3><span>温玉 <b>110</b>円</span><span>チーズ <b>110</b>円</span><span>からあげ <b>220</b>円</span><span>ごはん大盛り <b>165</b>円</span>
+    <h3>トッピング</h3><span>温玉・チーズ 各<b>100</b>円<small>（税込110円）</small></span><span>からあげ <b>200</b>円<small>（税込220円）</small></span><span>ごはん大盛り <b>150</b>円<small>（税込165円）</small></span>
   </div>
   <div class="foot">
-    <p>today'sカレーの内容はスタッフへ。アレルギーをお持ちの方はご注文前にお知らせください。<br>価格はすべて税込です。写真はイメージです。<br>来場者数・投票数は神田カレー街活性化委員会の発表（2026年11月3日）による。</p>
+    <p>today'sカレーの内容はスタッフへ。アレルギーをお持ちの方はご注文前にお知らせください。写真はイメージです。<br>人気No.1は当店カレー内の比較。来場者数・投票数は神田カレー街活性化委員会発表（2026年11月3日）。</p>
     <div class="shop">RAKU SPA 1010 神田</div>
   </div>
 </main>
